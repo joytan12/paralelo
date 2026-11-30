@@ -78,17 +78,17 @@ corridas** (`./medir.sh`). MixedOcTree y experimental4 generan la misma malla
 
 | Modo | Nivel | Hojas Mixed / exp4 | MixedOcTree | experimental4 | Hojas base | Base |
 |---|---:|---:|---:|---:|---:|---:|
-| adaptativo | 3 | 484 | 27 ms | 45,4 ms | 252 | 10 ms |
-| adaptativo | 4 | 2.241 | 57 ms | 50,9 ms | 1.173 | 12 ms |
-| adaptativo | 5 | 10.123 | 161 ms | 55,6 ms | 5.501 | 17 ms |
-| adaptativo | 6 | 43.904 | 614 ms | 66,4 ms | 24.917 | 27 ms |
-| adaptativo | 7 | 183.473 | 2.320 ms | 90,2 ms | 105.634 | 57 ms |
-| adaptativo | 8 | 751.949 | 9.384 ms | 142,2 ms | 435.534 | 175 ms |
-| uniforme | 3 | 526 | 29 ms | 45,3 ms | 259 | 8 ms |
-| uniforme | 4 | 3.347 | 66 ms | 50,2 ms | 1.572 | 11 ms |
-| uniforme | 5 | 23.605 | 207 ms | 56,6 ms | 10.646 | 16 ms |
-| uniforme | 6 | 176.071 | 966 ms | 70,3 ms | 78.019 | 36 ms |
-| uniforme | 7 | 1.357.611 | 5.253 ms | 94,8 ms | 596.068 | 161 ms |
+| adaptativo | 3 | 484 | 24 ms | 47,1 ms | 252 | 10 ms |
+| adaptativo | 4 | 2.241 | 55 ms | 51,7 ms | 1.173 | 13 ms |
+| adaptativo | 5 | 10.123 | 149 ms | 56,6 ms | 5.501 | 17 ms |
+| adaptativo | 6 | 43.904 | 563 ms | 66,6 ms | 24.917 | 27 ms |
+| adaptativo | 7 | 183.473 | 2.262 ms | 86,6 ms | 105.634 | 58 ms |
+| adaptativo | 8 | 751.949 | 9.139 ms | 144,5 ms | 435.534 | 176 ms |
+| uniforme | 3 | 526 | 26 ms | 39,7 ms | 259 | 8 ms |
+| uniforme | 4 | 3.347 | 59 ms | 52,3 ms | 1.572 | 11 ms |
+| uniforme | 5 | 23.605 | 192 ms | 57,1 ms | 10.646 | 15 ms |
+| uniforme | 6 | 176.071 | 864 ms | 71,1 ms | 78.019 | 35 ms |
+| uniforme | 7 | 1.357.611 | 5.319 ms | 94,1 ms | 596.068 | 161 ms |
 
 ### Memoria (pico)
 
@@ -98,10 +98,10 @@ corridas** (`./medir.sh`). MixedOcTree y experimental4 generan la misma malla
 | adaptativo | 4 | 12,5 MB | 1,0 MB | 0,26 MB |
 | adaptativo | 5 | 30,1 MB | 1,4 MB | 0,79 MB |
 | adaptativo | 6 | 104 MB | 3,2 MB | 3,0 MB |
-| adaptativo | 7 | 408 MB | 10,2 MB | 12,4 MB |
+| adaptativo | 7 | 407 MB | 10,2 MB | 12,4 MB |
 | adaptativo | 8 | 1.637 MB | 38,3 MB | 50,5 MB |
 | uniforme | 3 | 8,8 MB | 0,9 MB | 0,15 MB |
-| uniforme | 4 | 12,2 MB | 1,1 MB | 0,30 MB |
+| uniforme | 4 | 12,4 MB | 1,1 MB | 0,30 MB |
 | uniforme | 5 | 41,3 MB | 2,0 MB | 1,3 MB |
 | uniforme | 6 | 243 MB | 8,6 MB | 7,9 MB |
 | uniforme | 7 | 1.748 MB | 58,3 MB | 57,3 MB |
@@ -128,7 +128,7 @@ MixedOcTree uniforme nivel 8 muere por falta de memoria en una máquina con 7 GB
 ### Lectura
 
 - Contra MixedOcTree (mismo trabajo): la GPU tiene un costo fijo de unos 45 ms, así
-  que pierde en nivel 3, empata en el 4 y llega a **66×** (adaptativo 8) y **55×**
+  que pierde en nivel 3, empata en el 4 y llega a **63×** (adaptativo 8) y **57×**
   (uniforme 7).
 - Contra la base (malla distinta): la base es más rápida en niveles bajos y medios.
   experimental4 la supera desde el nivel 8 adaptativo y el 7 uniforme, generando
