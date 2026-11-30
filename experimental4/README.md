@@ -25,6 +25,9 @@ make run LEVEL=6 MODE=uniform          # uniforme  (equivale a mesher_roi -a 6)
 make run LEVEL=8 QUIET=1 VTK=1         # además escribe output/octree_mixed_adaptive_level_8.vtk
 make comparar LEVEL=7 MODE=adaptive    # compara 1 a 1 contra MixedOcTree y mide tiempos
 make ref                               # solo compila MixedOcTree original en build/ref/
+./medir.sh 5                           # tiempos: MixedOcTree, experimental4 y base
+python3 memoria.py                     # pico de memoria de los tres
+./figuras/generar.sh                   # regenera las figuras de img/
 
 ./octree_mixed <nivel> [<modelo.mdl>] [opciones]
 ./comparar.sh [nivel] [adaptive|uniform] [modelo.mdl]
@@ -66,41 +69,105 @@ con 444 MB de VRAM.
 
 ---
 
-## Resultados (cortex.mdl, RTX 4050 Laptop 6 GB contra MixedOcTree en 1 hilo de CPU)
+## Resultados con cortex.mdl
 
-Todas las filas son **idénticas hoja por hoja**.
+RTX 4050 Laptop 6 GB; MixedOcTree en 1 hilo de CPU. **Tiempos: mediana de 5
+corridas** (`./medir.sh`). MixedOcTree y experimental4 generan la misma malla
+(idéntica hoja por hoja en las 55 corridas). La versión base (`../src`) genera
+**otra malla**: parte de un solo cubo raíz, con celdas más gruesas al mismo nivel.
 
-| Modo | Nivel | Hojas | MixedOcTree | GPU | Aceleración |
-|---|---:|---:|---:|---:|---:|
-| adaptativo | 1 | 24 | 5 ms | 28,9 ms | 0,2× |
-| adaptativo | 3 | 484 | 27 ms | 47,5 ms | 0,6× |
-| adaptativo | 5 | 10.123 | 156 ms | 59,6 ms | 2,6× |
-| adaptativo | 6 | 43.904 | 551 ms | 68,1 ms | 8,1× |
-| adaptativo | 7 | 183.473 | 2.245 ms | 90,7 ms | 24,8× |
-| adaptativo | 8 | 751.949 | 9.986 ms | 142,9 ms | 70× |
-| uniforme | 1 | 24 | 6 ms | 27,8 ms | 0,2× |
-| uniforme | 3 | 526 | 26 ms | 47,5 ms | 0,5× |
-| uniforme | 5 | 23.605 | 190 ms | 56,7 ms | 3,4× |
-| uniforme | 6 | 176.071 | 917 ms | 72,1 ms | 12,7× |
-| uniforme | 7 | 1.357.611 | 5.549 ms | 117,2 ms | 47× |
+| Modo | Nivel | Hojas Mixed / exp4 | MixedOcTree | experimental4 | Hojas base | Base |
+|---|---:|---:|---:|---:|---:|---:|
+| adaptativo | 3 | 484 | 27 ms | 45,4 ms | 252 | 10 ms |
+| adaptativo | 4 | 2.241 | 57 ms | 50,9 ms | 1.173 | 12 ms |
+| adaptativo | 5 | 10.123 | 161 ms | 55,6 ms | 5.501 | 17 ms |
+| adaptativo | 6 | 43.904 | 614 ms | 66,4 ms | 24.917 | 27 ms |
+| adaptativo | 7 | 183.473 | 2.320 ms | 90,2 ms | 105.634 | 57 ms |
+| adaptativo | 8 | 751.949 | 9.384 ms | 142,2 ms | 435.534 | 175 ms |
+| uniforme | 3 | 526 | 29 ms | 45,3 ms | 259 | 8 ms |
+| uniforme | 4 | 3.347 | 66 ms | 50,2 ms | 1.572 | 11 ms |
+| uniforme | 5 | 23.605 | 207 ms | 56,6 ms | 10.646 | 16 ms |
+| uniforme | 6 | 176.071 | 966 ms | 70,3 ms | 78.019 | 36 ms |
+| uniforme | 7 | 1.357.611 | 5.253 ms | 94,8 ms | 596.068 | 161 ms |
 
-Solo GPU (sin referencia posible o demasiado lenta):
+### Memoria (pico)
 
-| Modo | Nivel | Hojas | GPU | Pico VRAM |
+| Modo | Nivel | MixedOcTree (RAM) | experimental4 (VRAM) | Base (VRAM) |
 |---|---:|---:|---:|---:|
-| uniforme | 8 | 10.661.100 | 182,5 ms | 444 MB |
-| adaptativo | 9 | 3.047.636 | 264,8 ms | 151 MB |
-| adaptativo | 10 | 12.258.405 | 565,3 ms | 600 MB |
+| adaptativo | 3 | 8,8 MB | 0,9 MB | 0,15 MB |
+| adaptativo | 4 | 12,5 MB | 1,0 MB | 0,26 MB |
+| adaptativo | 5 | 30,1 MB | 1,4 MB | 0,79 MB |
+| adaptativo | 6 | 104 MB | 3,2 MB | 3,0 MB |
+| adaptativo | 7 | 408 MB | 10,2 MB | 12,4 MB |
+| adaptativo | 8 | 1.637 MB | 38,3 MB | 50,5 MB |
+| uniforme | 3 | 8,8 MB | 0,9 MB | 0,15 MB |
+| uniforme | 4 | 12,2 MB | 1,1 MB | 0,30 MB |
+| uniforme | 5 | 41,3 MB | 2,0 MB | 1,3 MB |
+| uniforme | 6 | 243 MB | 8,6 MB | 7,9 MB |
+| uniforme | 7 | 1.748 MB | 58,3 MB | 57,3 MB |
+
+Cómo se mide (`python3 memoria.py`):
+- MixedOcTree: RAM residente máxima del proceso al terminar el octree, antes de la
+  malla mixta (incluye el ejecutable y la malla).
+- experimental4: pico de VRAM de sus buffers propios (malla en `double`, hojas,
+  listas de triángulos y auxiliares).
+- Base: su "pico calculado del algoritmo".
+- Las cifras de GPU **no** incluyen los temporales internos de Thrust ni el contexto
+  CUDA (cerca de 1 GB). RAM y VRAM no son el mismo recurso.
+
+### Niveles altos, solo GPU (una corrida)
+
+| Modo | Nivel | exp4: hojas | exp4: tiempo | exp4: VRAM | Base: hojas | Base: tiempo | Base: VRAM |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| adaptativo | 9 | 3.047.636 | 216 ms | 151 MB | 1.774.809 | 461 ms | 204 MB |
+| adaptativo | 10 | 12.258.405 | 634 ms | 600 MB | 7.161.958 | 1.824 ms | 822 MB |
+| uniforme | 8 | 10.661.100 | 208 ms | 444 MB | 4.653.818 | 843 ms | 437 MB |
+
+MixedOcTree uniforme nivel 8 muere por falta de memoria en una máquina con 7 GB.
+
+### Lectura
+
+- Contra MixedOcTree (mismo trabajo): la GPU tiene un costo fijo de unos 45 ms, así
+  que pierde en nivel 3, empata en el 4 y llega a **66×** (adaptativo 8) y **55×**
+  (uniforme 7).
+- Contra la base (malla distinta): la base es más rápida en niveles bajos y medios.
+  experimental4 la supera desde el nivel 8 adaptativo y el 7 uniforme, generando
+  entre 1,7 y 2,3 veces más hojas.
+- La comparación con MixedOcTree es GPU contra **un hilo** de CPU, no contra CPU
+  paralela. Los tiempos excluyen la lectura de la malla, la creación del contexto
+  CUDA, la subida a VRAM y la escritura de archivos.
 
 Además de `cortex.mdl`, las 19 mallas `.mdl` de `external/MixedOcTree/data/`
 (contando cortex) dan resultado idéntico en nivel 5, en ambos modos.
 
-En niveles bajos la GPU es más lenta: hay un costo fijo de unos 30 ms (lanzamientos
-de kernels y temporales de Thrust) y muy poco trabajo que repartir. El cruce está
-cerca del nivel 4. Los tiempos son de una sola corrida.
+Datos de cada corrida: `resultados/tiempos_cortex.csv` y
+`resultados/memoria_cortex.csv`.
 
-El pico de VRAM cuenta los buffers propios (malla en doble precisión, hojas, listas
-de triángulos y auxiliares), sin los temporales internos de Thrust ni el contexto CUDA.
+---
+
+## Figuras (cortex.mdl)
+
+Un color por nivel de octante: 1 morado, 2 azul oscuro, 3 azul, 4 turquesa,
+5 verde, 6 amarillo, 7 rojo. La línea negra es el modelo original.
+Se regeneran con `./figuras/generar.sh` (requiere python3 con numpy, matplotlib y
+pillow).
+
+Refinamiento en 3D (adaptativo, mitad superior cortada):
+
+![Refinamiento 3D](img/cortex_3d.gif)
+
+Los siete niveles, en un corte:
+
+![Niveles 1 a 7](img/cortex_capas.png)
+
+![Animación 2D](img/cortex_capas.gif)
+
+Contra el modelo original, con acercamiento:
+
+![Octree contra modelo](img/cortex_vs_modelo.png)
+
+Otras: [`cortex_corte.png`](img/cortex_corte.png),
+[`cortex_3d_nivel7.png`](img/cortex_3d_nivel7.png).
 
 ---
 
@@ -148,6 +215,10 @@ Detalles necesarios para obtener exactamente el mismo resultado:
 | `src/main.cu` | línea de comandos y resumen |
 | `tests/compare_oct.cpp` | comparador de `.oct` hoja por hoja |
 | `comparar.sh` | ejecuta ambos, compara y mide tiempos |
+| `medir.sh` | repite las mediciones de tiempo, incluida la versión base |
+| `memoria.py` | pico de memoria de los tres programas |
+| `resultados/` | CSV con las mediciones |
+| `figuras/`, `img/` | scripts y figuras generadas |
 
 ## Licencia
 

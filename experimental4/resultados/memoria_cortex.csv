@@ -1,0 +1,12 @@
+modo,nivel,mixedoctree_ram_mb,experimental4_vram_mb,base_vram_mb
+adaptive,3,8.75,0.90,0.15
+adaptive,4,12.53,1.00,0.26
+adaptive,5,30.09,1.40,0.79
+adaptive,6,104.00,3.20,3.04
+adaptive,7,407.61,10.20,12.35
+adaptive,8,1636.69,38.30,50.49
+uniform,3,8.75,0.90,0.15
+uniform,4,12.22,1.10,0.30
+uniform,5,41.29,2.00,1.26
+uniform,6,242.78,8.60,7.91
+uniform,7,1748.48,58.30,57.25
