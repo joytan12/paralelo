@@ -51,7 +51,7 @@ extra() { # modelo modo nivel: mayor nivel común cuando el 10 no se completó
 log "CAMPANA 2 INICIO"
 # --- Modo adaptativo -------------------------------------------------------
 for m in sutureHC femur sein cortex; do
-    [ $m = cortex ] || run ${m}_gpu_adaptive 3600 $GPU 10 $D/$m.mdl adaptive
+    run ${m}_gpu_adaptive 3600 $GPU 10 $D/$m.mdl adaptive
     run ${m}_cpu_adaptive 1800 $CPU 10 $D/$m.mdl adaptive
     if ok ${m}_cpu_adaptive; then
         check $m adaptive 10
@@ -65,7 +65,7 @@ log "ADAPTATIVO COMPLETO"
 
 # --- Modo uniforme ---------------------------------------------------------
 for m in sutureHC femur cortex sein; do
-    [ $m = cortex ] || run ${m}_gpu_uniform 3600 $GPU 10 $D/$m.mdl uniform
+    run ${m}_gpu_uniform 3600 $GPU 10 $D/$m.mdl uniform
     run ${m}_cpu_uniform 3600 $CPU 10 $D/$m.mdl uniform
     if ok ${m}_cpu_uniform; then
         check $m uniform 10
