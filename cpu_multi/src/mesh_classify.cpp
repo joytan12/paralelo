@@ -133,6 +133,8 @@ void classifyMesh(Cube*         cubes,
 {
     #pragma omp parallel for schedule(dynamic, 64)
     for (int tid = 0; tid < n_cubes; tid++) {
+        if (g_heredar_dentro && cubes[tid].state != STATE_UNCLASSIFIED) continue;
+
         float cx = cubes[tid].center.x;
         float cy = cubes[tid].center.y;
         float cz = cubes[tid].center.z;

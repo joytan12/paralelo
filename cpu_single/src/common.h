@@ -49,4 +49,8 @@ struct Cube {
     int   state;
 };
 
+// Mejora opcional (--heredar): los hijos de una hoja INSIDE nacen INSIDE y no
+// se vuelven a clasificar. Las hojas ya clasificadas tampoco.
+extern bool g_heredar_dentro;
+
 #endif // COMMON_H

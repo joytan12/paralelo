@@ -201,12 +201,14 @@ __global__ void classifyMeshKernel(Cube*         cubes,
                                     int           n_cubes,
                                     const float3* verts,
                                     const int3*   tris,
-                                    int           n_tris)
+                                    int           n_tris,
+                                    bool          skip_known)
 {
     int tid = blockIdx.x * blockDim.x + threadIdx.x;
     if (tid >= n_cubes) return;
 
     Cube cube = cubes[tid];
+    if (skip_known && cube.state != STATE_UNCLASSIFIED) return;
     float cx = cube.center.x;
     float cy = cube.center.y;
     float cz = cube.center.z;
@@ -243,7 +245,7 @@ void launchClassificationMesh(Cube*         d_cubes,
     int blocks = (n_cubes + threadsPerBlock - 1) / threadsPerBlock;
 
     classifyMeshKernel<<<blocks, threadsPerBlock>>>(
-        d_cubes, n_cubes, d_verts, d_tris, n_tris);
+        d_cubes, n_cubes, d_verts, d_tris, n_tris, g_heredar_dentro);
 
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());

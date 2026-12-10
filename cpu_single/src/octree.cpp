@@ -7,6 +7,8 @@
 #include <cstring>
 #include <vector>
 
+bool g_heredar_dentro = false;
+
 // --------------------------------------------------------------------------
 // Reserva con error informado. Linux sobrecompromete memoria: malloc puede
 // devolver un puntero válido y el proceso morir al escribirlo, así que además
@@ -122,7 +124,8 @@ static Cube makeChild(const Cube& parent, int child_index) {
     child.center.z = parent.center.z + ((child_index & 4) ? child_half : -child_half);
     child.half_size = child_half;
     child.level = parent.level + 1;
-    child.state = STATE_UNCLASSIFIED;
+    child.state = (g_heredar_dentro && parent.state == STATE_INSIDE)
+        ? STATE_INSIDE : STATE_UNCLASSIFIED;
     return child;
 }
 
@@ -182,7 +185,8 @@ void refine(const Cube* input, int n_input, Cube** output, int* n_output) {
             child.center.z = parent.center.z + dz;
             child.half_size = child_half;
             child.level     = child_level;
-            child.state     = STATE_UNCLASSIFIED;
+            child.state     = (g_heredar_dentro && parent.state == STATE_INSIDE)
+                ? STATE_INSIDE : STATE_UNCLASSIFIED;
 
             (*output)[base + i] = child;
         }

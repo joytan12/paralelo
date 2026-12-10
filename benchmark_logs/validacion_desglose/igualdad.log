@@ -1,0 +1,28 @@
+cortex adaptive 7 base_gpu vs gh: hojas_a=105634 hojas_b=105634 solo_a=0 solo_b=0 estado_distinto=0
+cortex adaptive 7 base_gpu vs c0: hojas_a=105634 hojas_b=105634 solo_a=0 solo_b=0 estado_distinto=0
+cortex adaptive 7 base_gpu vs ch: hojas_a=105634 hojas_b=105634 solo_a=0 solo_b=0 estado_distinto=0
+cortex uniform 7 base_gpu vs gh: hojas_a=596068 hojas_b=596068 solo_a=0 solo_b=0 estado_distinto=0
+cortex uniform 7 base_gpu vs c0: hojas_a=596068 hojas_b=596068 solo_a=0 solo_b=0 estado_distinto=0
+cortex uniform 7 base_gpu vs ch: hojas_a=596068 hojas_b=596068 solo_a=0 solo_b=0 estado_distinto=0
+sutureHC adaptive 7 base_gpu vs gh: hojas_a=6396 hojas_b=6396 solo_a=0 solo_b=0 estado_distinto=0
+sutureHC adaptive 7 base_gpu vs c0: hojas_a=6396 hojas_b=6396 solo_a=0 solo_b=0 estado_distinto=0
+sutureHC adaptive 7 base_gpu vs ch: hojas_a=6396 hojas_b=6396 solo_a=0 solo_b=0 estado_distinto=0
+sutureHC uniform 7 base_gpu vs gh: hojas_a=6592 hojas_b=6592 solo_a=0 solo_b=0 estado_distinto=0
+sutureHC uniform 7 base_gpu vs c0: hojas_a=6592 hojas_b=6592 solo_a=0 solo_b=0 estado_distinto=0
+sutureHC uniform 7 base_gpu vs ch: hojas_a=6592 hojas_b=6592 solo_a=0 solo_b=0 estado_distinto=0
+femur adaptive 7 base_gpu vs gh: hojas_a=18811 hojas_b=18811 solo_a=0 solo_b=0 estado_distinto=0
+femur adaptive 7 base_gpu vs c0: hojas_a=18811 hojas_b=18811 solo_a=0 solo_b=0 estado_distinto=0
+femur adaptive 7 base_gpu vs ch: hojas_a=18811 hojas_b=18811 solo_a=0 solo_b=0 estado_distinto=0
+femur uniform 7 base_gpu vs gh: hojas_a=42275 hojas_b=42275 solo_a=0 solo_b=0 estado_distinto=0
+femur uniform 7 base_gpu vs c0: hojas_a=42275 hojas_b=42275 solo_a=0 solo_b=0 estado_distinto=0
+femur uniform 7 base_gpu vs ch: hojas_a=42275 hojas_b=42275 solo_a=0 solo_b=0 estado_distinto=0
+sein adaptive 7 base_gpu vs gh: hojas_a=64358 hojas_b=64358 solo_a=0 solo_b=0 estado_distinto=0
+sein adaptive 7 base_gpu vs c0: hojas_a=64358 hojas_b=64358 solo_a=0 solo_b=0 estado_distinto=0
+sein adaptive 7 base_gpu vs ch: hojas_a=64358 hojas_b=64358 solo_a=0 solo_b=0 estado_distinto=0
+sein uniform 7 base_gpu vs gh: hojas_a=219639 hojas_b=219639 solo_a=0 solo_b=0 estado_distinto=0
+sein uniform 7 base_gpu vs c0: hojas_a=219639 hojas_b=219639 solo_a=0 solo_b=0 estado_distinto=0
+sein uniform 7 base_gpu vs ch: hojas_a=219639 hojas_b=219639 solo_a=0 solo_b=0 estado_distinto=0
+cpu_single cortex adaptive 6 :   Dentro: 10924 | Borde: 13993
+cpu_single cortex adaptive 6 --heredar:   Dentro: 10924 | Borde: 13993
+cpu_single cortex uniform 6 :   Dentro: 64026 | Borde: 13993
+cpu_single cortex uniform 6 --heredar:   Dentro: 64026 | Borde: 13993

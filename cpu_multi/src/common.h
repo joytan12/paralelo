@@ -49,4 +49,10 @@ struct Cube {
     int   state;
 };
 
+// Mejora opcional (--heredar): los hijos de una hoja INSIDE nacen INSIDE y no
+// se vuelven a clasificar. Las hojas ya clasificadas tampoco.
+extern bool g_heredar_dentro;
+// Segundos que tomó el último cierre de balance.
+extern double g_segundos_balance;
+
 #endif // COMMON_H

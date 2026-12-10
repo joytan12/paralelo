@@ -1,0 +1,108 @@
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 9
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  Desglose (s): balance=0.000000 generacion=0.005845 clasificacion=0.001836 poda=0.008724
+  RAM etapa: pico 0.11 MB | tiempo 0.027 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  Desglose (s): balance=0.000000 generacion=0.000846 clasificacion=0.006373 poda=0.004203
+  RAM etapa: pico 0.11 MB | tiempo 0.016 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación:     Dentro: 57 | Borde: 202 | Fuera: 181
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  Desglose (s): balance=0.000000 generacion=0.002093 clasificacion=0.012661 poda=0.004993
+  RAM etapa: pico 0.13 MB | tiempo 0.032 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación:     Dentro: 724 | Borde: 848 | Fuera: 500
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  Desglose (s): balance=0.000000 generacion=0.002835 clasificacion=0.021634 poda=0.006959
+  RAM etapa: pico 0.21 MB | tiempo 0.034 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación:     Dentro: 7174 | Borde: 3472 | Fuera: 1930
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  Desglose (s): balance=0.000000 generacion=0.003052 clasificacion=0.050481 poda=0.009640
+  RAM etapa: pico 0.74 MB | tiempo 0.074 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación:     Dentro: 64026 | Borde: 13993 | Fuera: 7149
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  Desglose (s): balance=0.000000 generacion=0.003907 clasificacion=0.160214 poda=0.011729
+  RAM etapa: pico 4.49 MB | tiempo 0.182 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación:     Dentro: 539686 | Borde: 56382 | Fuera: 28084
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  Desglose (s): balance=0.000000 generacion=0.014790 clasificacion=0.559662 poda=0.020790
+  RAM etapa: pico 32.80 MB | tiempo 0.602 s
+
+--- Etapa 8 ---
+  Padres refinados: 596068 | Hojas: 596068 -> 4768544
+  Clasificación:     Dentro: 4428108 | Borde: 225710 | Fuera: 114726
+  Poda: 4768544 -> 4653818 hojas  (eliminados: 114726)
+  Desglose (s): balance=0.000000 generacion=0.037857 clasificacion=2.123497 poda=0.062462
+  RAM etapa: pico 252.15 MB | tiempo 2.231 s
+
+--- Etapa 9 ---
+  Padres refinados: 4653818 | Hojas: 4653818 -> 37230544
+  Clasificación:     Dentro: 35872116 | Borde: 903502 | Fuera: 454926
+  Poda: 37230544 -> 36775618 hojas  (eliminados: 454926)
+  Desglose (s): balance=0.000000 generacion=0.174130 clasificacion=8.508182 poda=0.379092
+  RAM etapa: pico 1978.02 MB | tiempo 9.128 s
+
+
+=== Resultado final: 36775618 cubos sobrevivientes ===
+  Dentro: 35872116 | Borde: 903502
+  Refinamiento uniforme produciría: 134217728 cubos (reducción: 72.6%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.027
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.016
+     3 |        259 |         57 |        202 |   6.07 KB |  130.59 KB |     0.032
+     4 |       1572 |        724 |        848 |  36.84 KB |  212.36 KB |     0.034
+     5 |      10646 |       7174 |       3472 | 249.52 KB |  753.28 KB |     0.074
+     6 |      78019 |      64026 |      13993 |   1.79 MB |    4.49 MB |     0.182
+     7 |     596068 |     539686 |      56382 |  13.64 MB |   32.80 MB |     0.602
+     8 |    4653818 |    4428108 |     225710 | 106.52 MB |  252.15 MB |     2.231
+     9 |   36775618 |   35872116 |     903502 | 841.73 MB |    1.93 GB |     9.128
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 1.93 GB
+  Pico real del proceso (VmHWM) : 1.93 GB
+  Tiempo total de refinamiento  : 12.324 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_9.vtk  (36775618 cubos, 294204944 puntos)
+
+¡Refinamiento completado exitosamente!

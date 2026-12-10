@@ -7,6 +7,9 @@
 #include <omp.h>
 #include <vector>
 
+bool   g_heredar_dentro   = false;
+double g_segundos_balance = 0.0;
+
 // --------------------------------------------------------------------------
 // Reserva con error informado. Linux sobrecompromete memoria: malloc puede
 // devolver un puntero válido y el proceso morir al escribirlo, así que además
@@ -115,7 +118,8 @@ static Cube makeChild(const Cube& parent, int child_index) {
     child.center.z = parent.center.z + ((child_index & 4) ? child_half : -child_half);
     child.half_size = child_half;
     child.level = parent.level + 1;
-    child.state = STATE_UNCLASSIFIED;
+    child.state = (g_heredar_dentro && parent.state == STATE_INSIDE)
+                      ? STATE_INSIDE : STATE_UNCLASSIFIED;
     return child;
 }
 
@@ -123,7 +127,9 @@ void refineAdaptive(const Cube* input, int n_input, int max_level,
                     Cube** output, int* n_output,
                     int* n_refined_parents) {
     std::vector<unsigned char> split;
+    const double t_balance = omp_get_wtime();
     const int n_split = markBalancedRefinements(input, n_input, max_level, split);
+    g_segundos_balance = omp_get_wtime() - t_balance;
     *n_refined_parents = n_split;
 
     const int capacity = n_input + n_split * 7;
@@ -180,7 +186,8 @@ void refine(const Cube* input, int n_input, Cube** output, int* n_output) {
             child.center.z  = parent.center.z + dz;
             child.half_size = child_half;
             child.level     = child_level;
-            child.state     = STATE_UNCLASSIFIED;
+            child.state     = (g_heredar_dentro && parent.state == STATE_INSIDE)
+                                  ? STATE_INSIDE : STATE_UNCLASSIFIED;
 
             (*output)[base + i] = child;
         }

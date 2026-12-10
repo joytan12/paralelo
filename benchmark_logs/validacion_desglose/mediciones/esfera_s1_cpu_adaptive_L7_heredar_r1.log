@@ -1,0 +1,92 @@
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 7
+Modo de refinamiento   : adaptativo con balance 2:1
+Modelo: /home/joytan/trabajo_comp/casos/esfera_s1.mdl
+
+[MDL] Cargado '/home/joytan/trabajo_comp/casos/esfera_s1.mdl'
+      Vértices : 42
+      Triángulos: 80
+      BBox min  : (52.40, 40.89, 19.96)
+      BBox max  : (210.34, 196.93, 174.50)
+      Centro    : (131.37, 118.91, 97.23)
+      Half-size : 82.92
+
+Cubo raíz:
+  Centro    : (131.37, 118.91, 97.23)
+  Half-size : 82.92
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  Desglose (s): balance=0.015973 generacion=0.005411 clasificacion=0.005561 poda=0.005075
+  RAM etapa: pico 0.00 MB | tiempo 0.037 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 8 | Borde: 56 | Fuera: 0
+  Poda: 64 -> 64 hojas  (eliminados: 0)
+  Desglose (s): balance=0.000130 generacion=0.000759 clasificacion=0.000273 poda=0.000046
+  RAM etapa: pico 0.00 MB | tiempo 0.001 s
+
+--- Etapa 3 ---
+  Padres refinados: 56 | Hojas: 64 -> 456
+  Clasificación:     Dentro: 36 | Borde: 272 | Fuera: 148
+  Poda: 456 -> 308 hojas  (eliminados: 148)
+  Desglose (s): balance=0.000006 generacion=0.000038 clasificacion=0.000078 poda=0.005139
+  RAM etapa: pico 0.02 MB | tiempo 0.016 s
+
+--- Etapa 4 ---
+  Padres refinados: 280 | Hojas: 308 -> 2268
+  Clasificación:     Dentro: 576 | Borde: 1062 | Fuera: 630
+  Poda: 2268 -> 1638 hojas  (eliminados: 630)
+  Desglose (s): balance=0.006134 generacion=0.003022 clasificacion=0.001603 poda=0.008896
+  RAM etapa: pico 0.11 MB | tiempo 0.024 s
+
+--- Etapa 5 ---
+  Padres refinados: 1122 | Hojas: 1638 -> 9492
+  Clasificación:     Dentro: 2720 | Borde: 4126 | Fuera: 2646
+  Poda: 9492 -> 6846 hojas  (eliminados: 2646)
+  Desglose (s): balance=0.005271 generacion=0.001581 clasificacion=0.002511 poda=0.002982
+  RAM etapa: pico 0.45 MB | tiempo 0.016 s
+
+--- Etapa 6 ---
+  Padres refinados: 4540 | Hojas: 6846 -> 38626
+  Clasificación:     Dentro: 13240 | Borde: 16570 | Fuera: 8816
+  Poda: 38626 -> 29810 hojas  (eliminados: 8816)
+  Desglose (s): balance=0.176719 generacion=0.003008 clasificacion=0.001091 poda=0.000246
+  RAM etapa: pico 1.86 MB | tiempo 0.181 s
+
+--- Etapa 7 ---
+  Padres refinados: 18534 | Hojas: 29810 -> 159548
+  Clasificación:     Dentro: 59501 | Borde: 66511 | Fuera: 33536
+  Poda: 159548 -> 126012 hojas  (eliminados: 33536)
+  Desglose (s): balance=4.530294 generacion=0.001042 clasificacion=0.009727 poda=0.005605
+  RAM etapa: pico 7.75 MB | tiempo 4.548 s
+
+
+=== Resultado final: 126012 cubos sobrevivientes ===
+  Dentro: 59501 | Borde: 66511
+  Refinamiento uniforme produciría: 2097152 cubos (reducción: 94.0%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |    1.87 KB |     0.037
+     2 |         64 |          8 |         56 |   1.50 KB |    4.93 KB |     0.001
+     3 |        308 |         36 |        272 |   7.22 KB |   22.90 KB |     0.016
+     4 |       1638 |        576 |       1062 |  38.39 KB |  110.70 KB |     0.024
+     5 |       6846 |       2720 |       4126 | 160.45 KB |  458.51 KB |     0.016
+     6 |      29810 |      13240 |      16570 | 698.67 KB |    1.86 MB |     0.181
+     7 |     126012 |      59501 |      66511 |   2.88 MB |    7.75 MB |     4.548
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 1.43 KB
+  Pico calculado del algoritmo  : 7.75 MB
+  Pico real del proceso (VmHWM) : 9.32 MB
+  Tiempo total de refinamiento  : 4.823 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_level_7.vtk  (126012 cubos, 1008096 puntos)
+
+¡Refinamiento completado exitosamente!

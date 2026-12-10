@@ -75,6 +75,8 @@ static void printUsage(const char* program) {
     printf("                  en cada nivel, sin la regla de balance 2:1.\n");
     printf("  -a, --adaptive  Refinamiento adaptativo con balance 2:1 (por defecto):\n");
     printf("                  subdivide los BORDER y los vecinos necesarios.\n");
+    printf("      --heredar   Los hijos de hojas INSIDE heredan el estado y las hojas\n");
+    printf("                  ya clasificadas no se reclasifican.\n");
     printf("  -h, --help      Muestra esta ayuda.\n\n");
     printf("El número de hilos se fija con la variable de entorno OMP_NUM_THREADS.\n");
 }
@@ -94,7 +96,9 @@ static bool parseOptions(int argc, char* argv[], Options& opt, bool& want_help) 
         const char* arg = argv[i];
 
         if (arg[0] == '-' && arg[1] != '\0') {
-            if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
+            if (!strcmp(arg, "--heredar")) {
+                g_heredar_dentro = true;
+            } else if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
                 opt.quiet = true;
             } else if (!strcmp(arg, "-u") || !strcmp(arg, "--uniform")) {
                 opt.uniform = true;
@@ -199,6 +203,8 @@ int main(int argc, char* argv[]) {
         const int    n_before = n_current;
 
         // 1) Refinar según el modo seleccionado.
+        g_segundos_balance = 0.0;
+        const double t_refinar = wallTime();
         Cube* refined  = nullptr;
         int   n_refined = 0;
         int   n_refined_parents = 0;
@@ -212,6 +218,8 @@ int main(int argc, char* argv[]) {
                            &refined, &n_refined, &n_refined_parents);
         }
 
+        const double s_refinar = wallTime() - t_refinar;
+
         if (n_refined_parents == 0) {
             free(refined);
             logStage("  No quedan cubos BORDER por refinar.\n");
@@ -222,21 +230,30 @@ int main(int argc, char* argv[]) {
         logStage("  Padres refinados: %d | Hojas: %d -> %d\n",
                  n_refined_parents, n_current, n_refined);
 
+        const double t_clasificar = wallTime();
         // 2) Clasificar
         classifyMesh(refined, n_refined, mesh.vertices, mesh.triangles, mesh.n_tris);
         logStage("  Clasificación: ");
         logClassificationStats(refined, n_refined);
 
+        const double s_clasificar = wallTime() - t_clasificar;
+
         // 3) Podar
         Cube* pruned  = nullptr;
         int   n_pruned = 0;
+        const double t_podar = wallTime();
         prune(refined, n_refined, &pruned, &n_pruned);
         free(refined);
+        const double s_podar = wallTime() - t_podar;
         logStage("  Poda: %d -> %d hojas  (eliminados: %d)\n",
                  n_refined, n_pruned, n_refined - n_pruned);
 
         current  = pruned;
         n_current = n_pruned;
+
+        logStage("  Desglose (s): balance=%.6f generacion=%.6f clasificacion=%.6f poda=%.6f\n",
+                 g_segundos_balance, s_refinar - g_segundos_balance,
+                 s_clasificar, s_podar);
 
         // 4) Registrar tiempo y espacio de la etapa.
         LevelStat& row   = stats[n_stats++];

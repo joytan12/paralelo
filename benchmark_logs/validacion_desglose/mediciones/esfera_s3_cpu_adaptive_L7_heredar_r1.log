@@ -1,0 +1,92 @@
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 7
+Modo de refinamiento   : adaptativo con balance 2:1
+Modelo: /home/joytan/trabajo_comp/casos/esfera_s3.mdl
+
+[MDL] Cargado '/home/joytan/trabajo_comp/casos/esfera_s3.mdl'
+      Vértices : 642
+      Triángulos: 1280
+      BBox min  : (51.51, 38.94, 17.25)
+      BBox max  : (211.23, 198.88, 177.21)
+      Centro    : (131.37, 118.91, 97.23)
+      Half-size : 83.98
+
+Cubo raíz:
+  Centro    : (131.37, 118.91, 97.23)
+  Half-size : 83.98
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  Desglose (s): balance=0.007989 generacion=0.008002 clasificacion=0.008085 poda=0.015900
+  RAM etapa: pico 0.02 MB | tiempo 0.056 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 8 | Borde: 56 | Fuera: 0
+  Poda: 64 -> 64 hojas  (eliminados: 0)
+  Desglose (s): balance=0.007972 generacion=0.008014 clasificacion=0.008113 poda=0.004716
+  RAM etapa: pico 0.03 MB | tiempo 0.037 s
+
+--- Etapa 3 ---
+  Padres refinados: 56 | Hojas: 64 -> 456
+  Clasificación:     Dentro: 80 | Borde: 272 | Fuera: 104
+  Poda: 456 -> 352 hojas  (eliminados: 104)
+  Desglose (s): balance=0.002114 generacion=0.001654 clasificacion=0.002088 poda=0.004221
+  RAM etapa: pico 0.04 MB | tiempo 0.015 s
+
+--- Etapa 4 ---
+  Padres refinados: 280 | Hojas: 352 -> 2312
+  Clasificación:     Dentro: 400 | Borde: 1066 | Fuera: 846
+  Poda: 2312 -> 1466 hojas  (eliminados: 846)
+  Desglose (s): balance=0.003875 generacion=0.000348 clasificacion=0.002267 poda=0.002359
+  RAM etapa: pico 0.13 MB | tiempo 0.012 s
+
+--- Etapa 5 ---
+  Padres refinados: 1170 | Hojas: 1466 -> 9656
+  Clasificación:     Dentro: 3000 | Borde: 4354 | Fuera: 2302
+  Poda: 9656 -> 7354 hojas  (eliminados: 2302)
+  Desglose (s): balance=0.010040 generacion=0.001265 clasificacion=0.009200 poda=0.004090
+  RAM etapa: pico 0.48 MB | tiempo 0.032 s
+
+--- Etapa 6 ---
+  Padres refinados: 4746 | Hojas: 7354 -> 40576
+  Clasificación:     Dentro: 13324 | Borde: 17418 | Fuera: 9834
+  Poda: 40576 -> 30742 hojas  (eliminados: 9834)
+  Desglose (s): balance=0.163417 generacion=0.006161 clasificacion=0.020035 poda=0.000581
+  RAM etapa: pico 1.96 MB | tiempo 0.190 s
+
+--- Etapa 7 ---
+  Padres refinados: 19618 | Hojas: 30742 -> 168068
+  Clasificación:     Dentro: 62438 | Borde: 69636 | Fuera: 35994
+  Poda: 168068 -> 132074 hojas  (eliminados: 35994)
+  Desglose (s): balance=6.292647 generacion=0.006291 clasificacion=0.074366 poda=0.004078
+  RAM etapa: pico 8.17 MB | tiempo 6.385 s
+
+
+=== Resultado final: 132074 cubos sobrevivientes ===
+  Dentro: 62438 | Borde: 69636
+  Refinamiento uniforme produciría: 2097152 cubos (reducción: 93.7%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |   22.96 KB |     0.056
+     2 |         64 |          8 |         56 |   1.50 KB |   26.02 KB |     0.037
+     3 |        352 |         80 |        272 |   8.25 KB |   45.02 KB |     0.015
+     4 |       1466 |        400 |       1066 |  34.36 KB |  129.13 KB |     0.012
+     5 |       7354 |       3000 |       4354 | 172.36 KB |  496.63 KB |     0.032
+     6 |      30742 |      13324 |      17418 | 720.52 KB |    1.96 MB |     0.190
+     7 |     132074 |      62438 |      69636 |   3.02 MB |    8.17 MB |     6.385
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 22.52 KB
+  Pico calculado del algoritmo  : 8.17 MB
+  Pico real del proceso (VmHWM) : 10.82 MB
+  Tiempo total de refinamiento  : 6.728 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_level_7.vtk  (132074 cubos, 1056592 puntos)
+
+¡Refinamiento completado exitosamente!

@@ -1,0 +1,92 @@
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 7
+Modo de refinamiento   : adaptativo con balance 2:1
+Modelo: /home/joytan/trabajo_comp/casos/esfera_s3.mdl
+
+[MDL] Cargado '/home/joytan/trabajo_comp/casos/esfera_s3.mdl'
+      Vértices : 642
+      Triángulos: 1280
+      BBox min  : (51.51, 38.94, 17.25)
+      BBox max  : (211.23, 198.88, 177.21)
+      Centro    : (131.37, 118.91, 97.23)
+      Half-size : 83.98
+
+Cubo raíz:
+  Centro    : (131.37, 118.91, 97.23)
+  Half-size : 83.98
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  Desglose (s): balance=0.001605 generacion=0.000821 clasificacion=0.000223 poda=0.000344
+  VRAM etapa: pico 0.02 MB | tiempo 0.003 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 64 hojas  (eliminados: 0)
+  Desglose (s): balance=0.000515 generacion=0.000213 clasificacion=0.000550 poda=0.000203
+  VRAM etapa: pico 0.03 MB | tiempo 0.002 s
+
+--- Etapa 3 ---
+  Padres refinados: 56 | Hojas: 64 -> 456
+  Clasificación: ejecutada en GPU
+  Poda: 456 -> 352 hojas  (eliminados: 104)
+  Desglose (s): balance=0.000361 generacion=0.000101 clasificacion=0.000541 poda=0.000116
+  VRAM etapa: pico 0.06 MB | tiempo 0.001 s
+
+--- Etapa 4 ---
+  Padres refinados: 280 | Hojas: 352 -> 2312
+  Clasificación: ejecutada en GPU
+  Poda: 2312 -> 1466 hojas  (eliminados: 846)
+  Desglose (s): balance=0.000374 generacion=0.000108 clasificacion=0.000506 poda=0.000309
+  VRAM etapa: pico 0.23 MB | tiempo 0.001 s
+
+--- Etapa 5 ---
+  Padres refinados: 1170 | Hojas: 1466 -> 9656
+  Clasificación: ejecutada en GPU
+  Poda: 9656 -> 7354 hojas  (eliminados: 2302)
+  Desglose (s): balance=0.000490 generacion=0.000117 clasificacion=0.000569 poda=0.000274
+  VRAM etapa: pico 0.91 MB | tiempo 0.002 s
+
+--- Etapa 6 ---
+  Padres refinados: 4746 | Hojas: 7354 -> 40576
+  Clasificación: ejecutada en GPU
+  Poda: 40576 -> 30742 hojas  (eliminados: 9834)
+  Desglose (s): balance=0.000736 generacion=0.000664 clasificacion=0.001771 poda=0.000561
+  VRAM etapa: pico 3.74 MB | tiempo 0.004 s
+
+--- Etapa 7 ---
+  Padres refinados: 19618 | Hojas: 30742 -> 168068
+  Clasificación: ejecutada en GPU
+  Poda: 168068 -> 132074 hojas  (eliminados: 35994)
+  Desglose (s): balance=0.001628 generacion=0.000971 clasificacion=0.006734 poda=0.001535
+  VRAM etapa: pico 15.41 MB | tiempo 0.011 s
+
+
+=== Resultado final: 132074 cubos sobrevivientes ===
+  Dentro: 62438 | Borde: 69636
+  Refinamiento uniforme produciría: 2097152 cubos (reducción: 93.7%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |   23.27 KB |     0.003
+     2 |         64 |          8 |         56 |   3.00 KB |   28.52 KB |     0.002
+     3 |        352 |         80 |        272 |  16.50 KB |   65.27 KB |     0.001
+     4 |       1466 |        400 |       1066 |  68.72 KB |  239.27 KB |     0.001
+     5 |       7354 |       3000 |       4354 | 344.72 KB |  927.77 KB |     0.002
+     6 |      30742 |      13324 |      17418 |   1.41 MB |    3.74 MB |     0.004
+     7 |     132074 |      62438 |      69636 |   6.05 MB |   15.41 MB |     0.011
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 22.52 KB
+  Pico calculado del algoritmo  : 15.41 MB
+  Pico medido por el driver     : 20.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.024 s
+VTK binario exportado: output/octree_pruned_level_7.vtk  (132074 cubos, 1056592 puntos)
+
+¡Refinamiento completado exitosamente!

@@ -99,4 +99,10 @@ int launchCountByState(const Cube* d_input, int n_input, int target_state);
 // --------------------------------------------------------------------------
 size_t adaptiveScratchBytesPerLeaf();
 
+// Mejora opcional (--heredar): los hijos de una hoja INSIDE nacen INSIDE y no
+// se vuelven a clasificar. Las hojas ya clasificadas tampoco.
+extern bool g_heredar_dentro;
+// Segundos que tomó el último cierre de balance (marcas, índice y propagación).
+extern double g_segundos_balance;
+
 #endif // OCTREE_CUH

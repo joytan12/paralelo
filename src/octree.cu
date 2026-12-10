@@ -21,6 +21,9 @@
         }                                                                    \
     } while (0)
 
+bool   g_heredar_dentro   = false;
+double g_segundos_balance = 0.0;
+
 // --------------------------------------------------------------------------
 // Representación auxiliar ordenada por clave de camino.
 // --------------------------------------------------------------------------
@@ -77,7 +80,8 @@ __device__ __forceinline__ int findLeafByPath(
 }
 
 __device__ __forceinline__ Cube makeChildDevice(const Cube& parent,
-                                                int child_index) {
+                                                int child_index,
+                                                bool inherit) {
     const float child_half = parent.half_size * 0.5f;
     Cube child;
     child.center.x = parent.center.x +
@@ -88,7 +92,8 @@ __device__ __forceinline__ Cube makeChildDevice(const Cube& parent,
                      ((child_index & 4) ? child_half : -child_half);
     child.half_size = child_half;
     child.level = parent.level + 1;
-    child.state = STATE_UNCLASSIFIED;
+    child.state = (inherit && parent.state == STATE_INSIDE)
+                      ? STATE_INSIDE : STATE_UNCLASSIFIED;
     child.grid_index = make_int3(
         parent.grid_index.x * 2 + ((child_index >> 0) & 1),
         parent.grid_index.y * 2 + ((child_index >> 1) & 1),
@@ -100,14 +105,15 @@ __device__ __forceinline__ Cube makeChildDevice(const Cube& parent,
 // --------------------------------------------------------------------------
 // Refinamiento uniforme: cada hilo procesa un cubo y genera 8 hijos.
 // --------------------------------------------------------------------------
-__global__ void refineKernel(const Cube* input, int n, Cube* output) {
+__global__ void refineKernel(const Cube* input, int n, Cube* output,
+                             bool inherit) {
     int tid = blockIdx.x * blockDim.x + threadIdx.x;
     if (tid >= n) return;
 
     const Cube parent = input[tid];
     const int base = tid * 8;
     for (int child = 0; child < 8; ++child)
-        output[base + child] = makeChildDevice(parent, child);
+        output[base + child] = makeChildDevice(parent, child, inherit);
 }
 
 // --------------------------------------------------------------------------
@@ -189,7 +195,7 @@ __global__ void markCoarserNeighborsKernel(const Cube* input, int n,
 __global__ void generateAdaptiveOutputKernel(const Cube* input, int n,
                                              const int* split,
                                              const int* split_prefix,
-                                             Cube* output) {
+                                             Cube* output, bool inherit) {
     int tid = blockIdx.x * blockDim.x + threadIdx.x;
     if (tid >= n) return;
 
@@ -201,7 +207,7 @@ __global__ void generateAdaptiveOutputKernel(const Cube* input, int n,
 
     const Cube parent = input[tid];
     for (int child = 0; child < 8; ++child)
-        output[output_base + child] = makeChildDevice(parent, child);
+        output[output_base + child] = makeChildDevice(parent, child, inherit);
 }
 
 // --------------------------------------------------------------------------
@@ -221,6 +227,9 @@ void launchAdaptiveRefinement(const Cube* d_input, int n_input, int max_level,
 
     const int threads = 256;
     const int blocks = (n_input + threads - 1) / threads;
+
+    g_segundos_balance = 0.0;
+    const double t_balance = wallTime();
 
     int* d_split = nullptr;
     int* d_split_prefix = nullptr;
@@ -256,6 +265,7 @@ void launchAdaptiveRefinement(const Cube* d_input, int n_input, int max_level,
     thrust::device_ptr<int> split_end(d_split + n_input);
     const int n_split = (int)thrust::count(split_begin, split_end, 1);
     *n_refined_parents = n_split;
+    g_segundos_balance = wallTime() - t_balance;
 
     if (n_split == 0) {
         CUDA_CHECK(cudaFree(d_split));
@@ -271,7 +281,7 @@ void launchAdaptiveRefinement(const Cube* d_input, int n_input, int max_level,
     thrust::exclusive_scan(split_begin, split_end, prefix_begin);
 
     generateAdaptiveOutputKernel<<<blocks, threads>>>(
-        d_input, n_input, d_split, d_split_prefix, *d_output);
+        d_input, n_input, d_split, d_split_prefix, *d_output, g_heredar_dentro);
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
 
@@ -294,7 +304,8 @@ void launchRefinement(const Cube* d_input, int n_input,
 
     const int threads = 256;
     const int blocks = (n_input + threads - 1) / threads;
-    refineKernel<<<blocks, threads>>>(d_input, n_input, *d_output);
+    refineKernel<<<blocks, threads>>>(d_input, n_input, *d_output,
+                                      g_heredar_dentro);
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
 

@@ -56,6 +56,8 @@ static void printUsage(const char* program) {
     printf("                  en cada nivel, sin la regla de balance 2:1.\n");
     printf("  -a, --adaptive  Refinamiento adaptativo con balance 2:1 (por defecto):\n");
     printf("                  subdivide los BORDER y los vecinos necesarios.\n");
+    printf("      --heredar   Los hijos de hojas INSIDE heredan el estado y las hojas\n");
+    printf("                  ya clasificadas no se reclasifican.\n");
     printf("  -h, --help      Muestra esta ayuda.\n");
 }
 
@@ -74,7 +76,9 @@ static bool parseOptions(int argc, char* argv[], Options& opt, bool& want_help) 
         const char* arg = argv[i];
 
         if (arg[0] == '-' && arg[1] != '\0') {
-            if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
+            if (!strcmp(arg, "--heredar")) {
+                g_heredar_dentro = true;
+            } else if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
                 opt.quiet = true;
             } else if (!strcmp(arg, "-u") || !strcmp(arg, "--uniform")) {
                 opt.uniform = true;
@@ -216,6 +220,8 @@ int main(int argc, char* argv[]) {
         const int    n_before = n_current;
 
         // 1) Refinar según el modo seleccionado.
+        g_segundos_balance = 0.0;
+        const double t_refinar = wallTime();
         Cube* d_refined = nullptr;
         int   n_refined = 0;
         int   n_refined_parents = 0;
@@ -230,6 +236,8 @@ int main(int argc, char* argv[]) {
                                       &n_refined_parents);
         }
 
+        const double s_refinar = wallTime() - t_refinar;
+
         if (n_refined_parents == 0) {
             if (d_refined) CUDA_CHECK(cudaFree(d_refined));
             logStage("  No quedan cubos BORDER por refinar.\n");
@@ -241,6 +249,7 @@ int main(int argc, char* argv[]) {
         logStage("  Padres refinados: %d | Hojas: %d -> %d\n",
                  n_refined_parents, n_current, n_refined);
 
+        const double t_clasificar = wallTime();
         // 2) Clasificar contra la malla
         launchClassificationMesh(d_refined, n_refined,
                                   d_verts, d_tris, n_tris);
@@ -249,17 +258,25 @@ int main(int argc, char* argv[]) {
         // arreglo de cubos a la RAM en las etapas intermedias.
         logStage("  Clasificación: ejecutada en GPU\n");
 
+        const double s_clasificar = wallTime() - t_clasificar;
+
         // 3) Podar: eliminar los cubos "fuera"
         Cube* d_pruned = nullptr;
         int   n_pruned  = 0;
+        const double t_podar = wallTime();
         launchPrune(d_refined, n_refined, &d_pruned, &n_pruned);
         CUDA_CHECK(cudaFree(d_refined));
+        const double s_podar = wallTime() - t_podar;
 
         logStage("  Poda: %d -> %d hojas  (eliminados: %d)\n",
                  n_refined, n_pruned, n_refined - n_pruned);
 
         d_current = d_pruned;
         n_current = n_pruned;
+
+        logStage("  Desglose (s): balance=%.6f generacion=%.6f clasificacion=%.6f poda=%.6f\n",
+                 g_segundos_balance, s_refinar - g_segundos_balance,
+                 s_clasificar, s_podar);
 
         // 4) Registrar tiempo y espacio de la etapa. Los conteos por estado
         //    se calculan en device: solo regresan los enteros.

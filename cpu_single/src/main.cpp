@@ -73,6 +73,8 @@ static void printUsage(const char* program) {
     printf("                  en cada nivel, sin la regla de balance 2:1.\n");
     printf("  -a, --adaptive  Refinamiento adaptativo con balance 2:1 (por defecto):\n");
     printf("                  subdivide los BORDER y los vecinos necesarios.\n");
+    printf("      --heredar   Los hijos de hojas INSIDE heredan el estado y las hojas\n");
+    printf("                  ya clasificadas no se reclasifican.\n");
     printf("  -h, --help      Muestra esta ayuda.\n");
 }
 
@@ -91,7 +93,9 @@ static bool parseOptions(int argc, char* argv[], Options& opt, bool& want_help) 
         const char* arg = argv[i];
 
         if (arg[0] == '-' && arg[1] != '\0') {
-            if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
+            if (!strcmp(arg, "--heredar")) {
+                g_heredar_dentro = true;
+            } else if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
                 opt.quiet = true;
             } else if (!strcmp(arg, "-u") || !strcmp(arg, "--uniform")) {
                 opt.uniform = true;

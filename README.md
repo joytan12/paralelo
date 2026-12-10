@@ -249,6 +249,12 @@ OMP_NUM_THREADS=4 ./octree_cpu_mt 4 ../cortex.mdl --quiet
 Las mismas opciones existen como banderas del ejecutable: `--quiet` / `-q`,
 `--uniform` / `-u`, `--adaptive` / `-a`, `--help` / `-h`.
 
+La bandera `--heredar` activa una mejora opcional: los hijos de hojas INSIDE
+heredan el estado y no se reclasifican. Produce la misma malla y acelera sobre
+todo el modo uniforme (ver `benchmark_logs/validacion_desglose/`). Sin
+`--quiet`, cada etapa imprime además el desglose de tiempo en balance,
+generación, clasificación y poda.
+
 ---
 
 ## 📊 INDICADORES DE TIEMPO Y MEMORIA

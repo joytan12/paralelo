@@ -1,0 +1,31 @@
+== cubo adaptive nivel 8
+GPU: hojas=382113 nivel_max=8 fuera=0 dentro=180322 borde=201791 esperado/obtenido (filas fuera,dentro,borde): 0,0,1 | 0,180322,0 | 0,0,201790 mal_clasificadas=0 dudosas=1 borde_bajo_nivel_max=0 puntos_interiores=347552 sin_cubrir=0 
+CPU: hojas=382113 nivel_max=8 fuera=0 dentro=180322 borde=201791 esperado/obtenido (filas fuera,dentro,borde): 0,0,1 | 0,180322,0 | 0,0,201790 mal_clasificadas=0 dudosas=1 borde_bajo_nivel_max=0 puntos_interiores=347552 sin_cubrir=0 
+GPU frente a CPU: hojas_a=382113 hojas_b=382113 solo_a=0 solo_b=0 estado_distinto=0
+Balance GPU: hojas=382113 solapes=0 violaciones_2a1=0
+== cubo uniform nivel 7
+GPU: hojas=390510 nivel_max=7 fuera=0 dentro=340188 borde=50322 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,340188,0 | 0,0,50322 mal_clasificadas=0 dudosas=0 borde_bajo_nivel_max=0 puntos_interiores=347552 sin_cubrir=0 
+CPU: hojas=390510 nivel_max=7 fuera=0 dentro=340188 borde=50322 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,340188,0 | 0,0,50322 mal_clasificadas=0 dudosas=0 borde_bajo_nivel_max=0 puntos_interiores=347552 sin_cubrir=0 
+GPU frente a CPU: hojas_a=390510 hojas_b=390510 solo_a=0 solo_b=0 estado_distinto=0
+Balance GPU: hojas=390510 solapes=0 violaciones_2a1=0
+== icosfera1 adaptive nivel 8
+GPU: hojas=517161 nivel_max=8 fuera=0 dentro=251148 borde=266013 esperado/obtenido (filas fuera,dentro,borde): 0,0,1 | 0,251145,1 | 0,3,266011 mal_clasificadas=0 dudosas=5 borde_bajo_nivel_max=0 puntos_interiores=822174 sin_cubrir=0 
+CPU: hojas=517161 nivel_max=8 fuera=0 dentro=251148 borde=266013 esperado/obtenido (filas fuera,dentro,borde): 0,0,1 | 0,251145,1 | 0,3,266011 mal_clasificadas=0 dudosas=5 borde_bajo_nivel_max=0 puntos_interiores=822174 sin_cubrir=0 
+GPU frente a CPU: hojas_a=517161 hojas_b=517161 solo_a=0 solo_b=0 estado_distinto=0
+Balance GPU: hojas=517161 solapes=0 violaciones_2a1=0
+== icosfera1 uniform nivel 7
+GPU: hojas=894974 nivel_max=7 fuera=0 dentro=828462 borde=66512 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,828462,1 | 0,0,66511 mal_clasificadas=0 dudosas=1 borde_bajo_nivel_max=0 puntos_interiores=822174 sin_cubrir=0 
+CPU: hojas=894974 nivel_max=7 fuera=0 dentro=828462 borde=66512 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,828462,1 | 0,0,66511 mal_clasificadas=0 dudosas=1 borde_bajo_nivel_max=0 puntos_interiores=822174 sin_cubrir=0 
+GPU frente a CPU: hojas_a=894974 hojas_b=894974 solo_a=0 solo_b=0 estado_distinto=0
+Balance GPU: hojas=894974 solapes=0 violaciones_2a1=0
+== cascara adaptive nivel 8
+GPU: hojas=420647 nivel_max=8 fuera=0 dentro=200900 borde=219747 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,200899,0 | 0,1,219747 mal_clasificadas=0 dudosas=1 borde_bajo_nivel_max=0 puntos_interiores=333769 sin_cubrir=0 
+CPU: hojas=420647 nivel_max=8 fuera=0 dentro=200900 borde=219747 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,200899,0 | 0,1,219747 mal_clasificadas=0 dudosas=1 borde_bajo_nivel_max=0 puntos_interiores=333769 sin_cubrir=0 
+GPU frente a CPU: hojas_a=420647 hojas_b=420647 solo_a=0 solo_b=0 estado_distinto=0
+Balance GPU: hojas=420647 solapes=0 violaciones_2a1=0
+CONTROL (hueco ignorado, debe fallar): 
+== cascara uniform nivel 7
+GPU: hojas=378190 nivel_max=7 fuera=0 dentro=323394 borde=54796 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,323394,0 | 0,0,54796 mal_clasificadas=0 dudosas=0 borde_bajo_nivel_max=0 puntos_interiores=333769 sin_cubrir=0 
+CPU: hojas=378190 nivel_max=7 fuera=0 dentro=323394 borde=54796 esperado/obtenido (filas fuera,dentro,borde): 0,0,0 | 0,323394,0 | 0,0,54796 mal_clasificadas=0 dudosas=0 borde_bajo_nivel_max=0 puntos_interiores=333769 sin_cubrir=0 
+GPU frente a CPU: hojas_a=378190 hojas_b=378190 solo_a=0 solo_b=0 estado_distinto=0
+Balance GPU: hojas=378190 solapes=0 violaciones_2a1=0
