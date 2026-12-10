@@ -11,7 +11,10 @@ CXX        := g++
 
 # --- Flags ---
 ARCH       ?= sm_89
-NVCC_FLAGS := -arch=$(ARCH) -O2
+# --fmad=false: sin multiplicación-suma fusionada (FMA), para que la
+# clasificación redondee igual que las versiones CPU (g++ x86-64 no fusiona)
+# y las mallas coincidan hoja por hoja. Quitarlo rompe esa igualdad.
+NVCC_FLAGS := -arch=$(ARCH) -O2 --fmad=false
 CXX_FLAGS  := -O2 -std=c++17
 
 # --- Directorios ---

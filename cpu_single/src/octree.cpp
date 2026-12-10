@@ -14,7 +14,10 @@
 // topológicas en la malla adaptativa.
 // --------------------------------------------------------------------------
 static bool cubesTouch(const Cube& a, const Cube& b) {
-    const float eps = 1e-5f * std::max(1.0f, std::max(a.half_size, b.half_size));
+    // Los centros en float acumulan redondeo, así que la tolerancia se toma
+    // respecto de la celda chica: dos hojas separadas distan al menos su lado
+    // (2 * half_size), de modo que un cuarto no puede confundirlas.
+    const float eps = 0.25f * std::min(a.half_size, b.half_size);
 
     const float a_min[3] = {
         a.center.x - a.half_size, a.center.y - a.half_size,

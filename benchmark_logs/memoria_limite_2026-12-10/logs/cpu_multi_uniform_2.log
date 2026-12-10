@@ -1,0 +1,234 @@
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 2 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 2
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  RAM etapa: pico 0.11 MB | tiempo 0.066 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  RAM etapa: pico 0.11 MB | tiempo 0.070 s
+
+
+=== Resultado final: 55 cubos sobrevivientes ===
+  Dentro: 1 | Borde: 54
+  Refinamiento uniforme produciría: 64 cubos (reducción: 14.1%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.066
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.070
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 114.05 KB
+  Pico real del proceso (VmHWM) : 4.06 MB
+  Tiempo total de refinamiento  : 0.136 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_2.vtk  (55 cubos, 440 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 2 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 2.86
+	System time (seconds): 0.12
+	Percent of CPU this job got: 1697%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 346
+	Voluntary context switches: 24
+	Involuntary context switches: 144
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 2 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 2
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  RAM etapa: pico 0.11 MB | tiempo 0.062 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  RAM etapa: pico 0.11 MB | tiempo 0.072 s
+
+
+=== Resultado final: 55 cubos sobrevivientes ===
+  Dentro: 1 | Borde: 54
+  Refinamiento uniforme produciría: 64 cubos (reducción: 14.1%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.062
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.072
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 114.05 KB
+  Pico real del proceso (VmHWM) : 4.06 MB
+  Tiempo total de refinamiento  : 0.135 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_2.vtk  (55 cubos, 440 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 2 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 2.70
+	System time (seconds): 0.06
+	Percent of CPU this job got: 1764%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 347
+	Voluntary context switches: 19
+	Involuntary context switches: 126
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 2 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 2
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  RAM etapa: pico 0.11 MB | tiempo 0.048 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  RAM etapa: pico 0.11 MB | tiempo 0.056 s
+
+
+=== Resultado final: 55 cubos sobrevivientes ===
+  Dentro: 1 | Borde: 54
+  Refinamiento uniforme produciría: 64 cubos (reducción: 14.1%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.048
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.056
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 114.05 KB
+  Pico real del proceso (VmHWM) : 4.06 MB
+  Tiempo total de refinamiento  : 0.104 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_2.vtk  (55 cubos, 440 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 2 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 2.17
+	System time (seconds): 0.00
+	Percent of CPU this job got: 1784%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4480
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 345
+	Voluntary context switches: 3
+	Involuntary context switches: 47
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+

@@ -1,0 +1,360 @@
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/octree 8 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 8
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  VRAM etapa: pico 0.11 MB | tiempo 0.002 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  VRAM etapa: pico 0.11 MB | tiempo 0.002 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación: ejecutada en GPU
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  VRAM etapa: pico 0.15 MB | tiempo 0.002 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación: ejecutada en GPU
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  VRAM etapa: pico 0.30 MB | tiempo 0.002 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación: ejecutada en GPU
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  VRAM etapa: pico 1.26 MB | tiempo 0.004 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación: ejecutada en GPU
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  VRAM etapa: pico 7.91 MB | tiempo 0.014 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación: ejecutada en GPU
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  VRAM etapa: pico 57.25 MB | tiempo 0.096 s
+
+--- Etapa 8 ---
+  Padres refinados: 596068 | Hojas: 596068 -> 4768544
+  Clasificación: ejecutada en GPU
+  Poda: 4768544 -> 4653818 hojas  (eliminados: 114726)
+  VRAM etapa: pico 436.68 MB | tiempo 0.754 s
+
+
+=== Resultado final: 4653818 cubos sobrevivientes ===
+  Dentro: 4428108 | Borde: 225710
+  Refinamiento uniforme produciría: 16777216 cubos (reducción: 72.3%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |  111.52 KB |     0.002
+     2 |         55 |          1 |         54 |   2.58 KB |  116.77 KB |     0.002
+     3 |        259 |         57 |        202 |  12.14 KB |  152.02 KB |     0.002
+     4 |       1572 |        724 |        848 |  73.69 KB |  305.02 KB |     0.002
+     5 |      10646 |       7174 |       3472 | 499.03 KB |    1.26 MB |     0.004
+     6 |      78019 |      64026 |      13993 |   3.57 MB |    7.91 MB |     0.014
+     7 |     596068 |     539686 |      56382 |  27.29 MB |   57.25 MB |     0.096
+     8 |    4653818 |    4428108 |     225710 | 213.03 MB |  436.68 MB |     0.754
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 110.77 KB
+  Pico calculado del algoritmo  : 436.68 MB
+  Pico medido por el driver     : 444.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.878 s
+VTK binario exportado: output/octree_uniform_level_8.vtk  (4653818 cubos, 37230544 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/octree 8 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 3.55
+	System time (seconds): 0.83
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.61
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 328936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 80554
+	Voluntary context switches: 763
+	Involuntary context switches: 6
+	Swaps: 0
+	File system inputs: 16192
+	File system outputs: 1308888
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/octree 8 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 8
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación: ejecutada en GPU
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  VRAM etapa: pico 0.15 MB | tiempo 0.003 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación: ejecutada en GPU
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  VRAM etapa: pico 0.30 MB | tiempo 0.003 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación: ejecutada en GPU
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  VRAM etapa: pico 1.26 MB | tiempo 0.005 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación: ejecutada en GPU
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  VRAM etapa: pico 7.91 MB | tiempo 0.019 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación: ejecutada en GPU
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  VRAM etapa: pico 57.25 MB | tiempo 0.125 s
+
+--- Etapa 8 ---
+  Padres refinados: 596068 | Hojas: 596068 -> 4768544
+  Clasificación: ejecutada en GPU
+  Poda: 4768544 -> 4653818 hojas  (eliminados: 114726)
+  VRAM etapa: pico 436.68 MB | tiempo 0.714 s
+
+
+=== Resultado final: 4653818 cubos sobrevivientes ===
+  Dentro: 4428108 | Borde: 225710
+  Refinamiento uniforme produciría: 16777216 cubos (reducción: 72.3%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |  111.52 KB |     0.003
+     2 |         55 |          1 |         54 |   2.58 KB |  116.77 KB |     0.003
+     3 |        259 |         57 |        202 |  12.14 KB |  152.02 KB |     0.003
+     4 |       1572 |        724 |        848 |  73.69 KB |  305.02 KB |     0.003
+     5 |      10646 |       7174 |       3472 | 499.03 KB |    1.26 MB |     0.005
+     6 |      78019 |      64026 |      13993 |   3.57 MB |    7.91 MB |     0.019
+     7 |     596068 |     539686 |      56382 |  27.29 MB |   57.25 MB |     0.125
+     8 |    4653818 |    4428108 |     225710 | 213.03 MB |  436.68 MB |     0.714
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 110.77 KB
+  Pico calculado del algoritmo  : 436.68 MB
+  Pico medido por el driver     : 444.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.875 s
+VTK binario exportado: output/octree_uniform_level_8.vtk  (4653818 cubos, 37230544 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/octree 8 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 3.61
+	System time (seconds): 0.54
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 328972
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 80559
+	Voluntary context switches: 758
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 16192
+	File system outputs: 1308888
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/octree 8 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 8
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación: ejecutada en GPU
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  VRAM etapa: pico 0.15 MB | tiempo 0.003 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación: ejecutada en GPU
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  VRAM etapa: pico 0.30 MB | tiempo 0.003 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación: ejecutada en GPU
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  VRAM etapa: pico 1.26 MB | tiempo 0.004 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación: ejecutada en GPU
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  VRAM etapa: pico 7.91 MB | tiempo 0.020 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación: ejecutada en GPU
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  VRAM etapa: pico 57.25 MB | tiempo 0.126 s
+
+--- Etapa 8 ---
+  Padres refinados: 596068 | Hojas: 596068 -> 4768544
+  Clasificación: ejecutada en GPU
+  Poda: 4768544 -> 4653818 hojas  (eliminados: 114726)
+  VRAM etapa: pico 436.68 MB | tiempo 0.724 s
+
+
+=== Resultado final: 4653818 cubos sobrevivientes ===
+  Dentro: 4428108 | Borde: 225710
+  Refinamiento uniforme produciría: 16777216 cubos (reducción: 72.3%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |  111.52 KB |     0.003
+     2 |         55 |          1 |         54 |   2.58 KB |  116.77 KB |     0.003
+     3 |        259 |         57 |        202 |  12.14 KB |  152.02 KB |     0.003
+     4 |       1572 |        724 |        848 |  73.69 KB |  305.02 KB |     0.003
+     5 |      10646 |       7174 |       3472 | 499.03 KB |    1.26 MB |     0.004
+     6 |      78019 |      64026 |      13993 |   3.57 MB |    7.91 MB |     0.020
+     7 |     596068 |     539686 |      56382 |  27.29 MB |   57.25 MB |     0.126
+     8 |    4653818 |    4428108 |     225710 | 213.03 MB |  436.68 MB |     0.724
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 110.77 KB
+  Pico calculado del algoritmo  : 436.68 MB
+  Pico medido por el driver     : 444.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.886 s
+VTK binario exportado: output/octree_uniform_level_8.vtk  (4653818 cubos, 37230544 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/octree 8 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 3.57
+	System time (seconds): 0.55
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 328884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 80551
+	Voluntary context switches: 757
+	Involuntary context switches: 8
+	Swaps: 0
+	File system inputs: 16168
+	File system outputs: 1308888
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+

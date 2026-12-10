@@ -1,0 +1,339 @@
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 7 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 7
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  RAM etapa: pico 0.11 MB | tiempo 0.036 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  RAM etapa: pico 0.11 MB | tiempo 0.006 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación:     Dentro: 57 | Borde: 202 | Fuera: 181
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  RAM etapa: pico 0.13 MB | tiempo 0.021 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación:     Dentro: 724 | Borde: 848 | Fuera: 500
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  RAM etapa: pico 0.21 MB | tiempo 0.033 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación:     Dentro: 7174 | Borde: 3472 | Fuera: 1930
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  RAM etapa: pico 0.74 MB | tiempo 0.108 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación:     Dentro: 64026 | Borde: 13993 | Fuera: 7149
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  RAM etapa: pico 4.49 MB | tiempo 0.650 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación:     Dentro: 539686 | Borde: 56382 | Fuera: 28084
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  RAM etapa: pico 32.80 MB | tiempo 5.061 s
+
+
+=== Resultado final: 596068 cubos sobrevivientes ===
+  Dentro: 539686 | Borde: 56382
+  Refinamiento uniforme produciría: 2097152 cubos (reducción: 71.6%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.036
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.006
+     3 |        259 |         57 |        202 |   6.07 KB |  130.59 KB |     0.021
+     4 |       1572 |        724 |        848 |  36.84 KB |  212.36 KB |     0.033
+     5 |      10646 |       7174 |       3472 | 249.52 KB |  753.28 KB |     0.108
+     6 |      78019 |      64026 |      13993 |   1.79 MB |    4.49 MB |     0.650
+     7 |     596068 |     539686 |      56382 |  13.64 MB |   32.80 MB |     5.061
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 32.80 MB
+  Pico real del proceso (VmHWM) : 36.03 MB
+  Tiempo total de refinamiento  : 5.914 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_7.vtk  (596068 cubos, 4768544 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 7 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 118.42
+	System time (seconds): 1.50
+	Percent of CPU this job got: 1318%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 36892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10044
+	Voluntary context switches: 38
+	Involuntary context switches: 15057
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 380520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 7 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 7
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  RAM etapa: pico 0.11 MB | tiempo 0.041 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  RAM etapa: pico 0.11 MB | tiempo 0.002 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación:     Dentro: 57 | Borde: 202 | Fuera: 181
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  RAM etapa: pico 0.13 MB | tiempo 0.013 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación:     Dentro: 724 | Borde: 848 | Fuera: 500
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  RAM etapa: pico 0.21 MB | tiempo 0.022 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación:     Dentro: 7174 | Borde: 3472 | Fuera: 1930
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  RAM etapa: pico 0.74 MB | tiempo 0.085 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación:     Dentro: 64026 | Borde: 13993 | Fuera: 7149
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  RAM etapa: pico 4.49 MB | tiempo 0.628 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación:     Dentro: 539686 | Borde: 56382 | Fuera: 28084
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  RAM etapa: pico 32.80 MB | tiempo 5.005 s
+
+
+=== Resultado final: 596068 cubos sobrevivientes ===
+  Dentro: 539686 | Borde: 56382
+  Refinamiento uniforme produciría: 2097152 cubos (reducción: 71.6%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.041
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.002
+     3 |        259 |         57 |        202 |   6.07 KB |  130.59 KB |     0.013
+     4 |       1572 |        724 |        848 |  36.84 KB |  212.36 KB |     0.022
+     5 |      10646 |       7174 |       3472 | 249.52 KB |  753.28 KB |     0.085
+     6 |      78019 |      64026 |      13993 |   1.79 MB |    4.49 MB |     0.628
+     7 |     596068 |     539686 |      56382 |  13.64 MB |   32.80 MB |     5.005
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 32.80 MB
+  Pico real del proceso (VmHWM) : 35.87 MB
+  Tiempo total de refinamiento  : 5.797 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_7.vtk  (596068 cubos, 4768544 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 7 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 117.22
+	System time (seconds): 0.38
+	Percent of CPU this job got: 1395%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.42
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 36732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10046
+	Voluntary context switches: 33
+	Involuntary context switches: 4277
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 380520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 7 /home/joytan/paralelo/cortex.mdl --uniform
+=== Octree CPU (multi-hilo OpenMP) — Refinamiento con Malla ===
+Hilos disponibles: 20
+Niveles de refinamiento: 7
+Modo de refinamiento   : uniforme (todas las hojas)
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación:     Dentro: 0 | Borde: 8 | Fuera: 0
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  RAM etapa: pico 0.11 MB | tiempo 0.048 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación:     Dentro: 1 | Borde: 54 | Fuera: 9
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  RAM etapa: pico 0.11 MB | tiempo 0.018 s
+
+--- Etapa 3 ---
+  Padres refinados: 55 | Hojas: 55 -> 440
+  Clasificación:     Dentro: 57 | Borde: 202 | Fuera: 181
+  Poda: 440 -> 259 hojas  (eliminados: 181)
+  RAM etapa: pico 0.13 MB | tiempo 0.011 s
+
+--- Etapa 4 ---
+  Padres refinados: 259 | Hojas: 259 -> 2072
+  Clasificación:     Dentro: 724 | Borde: 848 | Fuera: 500
+  Poda: 2072 -> 1572 hojas  (eliminados: 500)
+  RAM etapa: pico 0.21 MB | tiempo 0.016 s
+
+--- Etapa 5 ---
+  Padres refinados: 1572 | Hojas: 1572 -> 12576
+  Clasificación:     Dentro: 7174 | Borde: 3472 | Fuera: 1930
+  Poda: 12576 -> 10646 hojas  (eliminados: 1930)
+  RAM etapa: pico 0.74 MB | tiempo 0.079 s
+
+--- Etapa 6 ---
+  Padres refinados: 10646 | Hojas: 10646 -> 85168
+  Clasificación:     Dentro: 64026 | Borde: 13993 | Fuera: 7149
+  Poda: 85168 -> 78019 hojas  (eliminados: 7149)
+  RAM etapa: pico 4.49 MB | tiempo 0.571 s
+
+--- Etapa 7 ---
+  Padres refinados: 78019 | Hojas: 78019 -> 624152
+  Clasificación:     Dentro: 539686 | Borde: 56382 | Fuera: 28084
+  Poda: 624152 -> 596068 hojas  (eliminados: 28084)
+  RAM etapa: pico 32.80 MB | tiempo 4.699 s
+
+
+=== Resultado final: 596068 cubos sobrevivientes ===
+  Dentro: 539686 | Borde: 56382
+  Refinamiento uniforme produciría: 2097152 cubos (reducción: 71.6%)
+
+=== Tiempo y RAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     192 B |  111.20 KB |     0.048
+     2 |         55 |          1 |         54 |   1.29 KB |  114.05 KB |     0.018
+     3 |        259 |         57 |        202 |   6.07 KB |  130.59 KB |     0.011
+     4 |       1572 |        724 |        848 |  36.84 KB |  212.36 KB |     0.016
+     5 |      10646 |       7174 |       3472 | 249.52 KB |  753.28 KB |     0.079
+     6 |      78019 |      64026 |      13993 |   1.79 MB |    4.49 MB |     0.571
+     7 |     596068 |     539686 |      56382 |  13.64 MB |   32.80 MB |     4.699
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en RAM      : 24 B
+  Malla en RAM (constante)      : 110.77 KB
+  Pico calculado del algoritmo  : 32.80 MB
+  Pico real del proceso (VmHWM) : 36.03 MB
+  Tiempo total de refinamiento  : 5.442 s
+  Hilos OpenMP usados           : 20
+VTK exportado: output/octree_cpu_multi_uniform_level_7.vtk  (596068 cubos, 4768544 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/cpu_multi/octree_cpu_mt 7 /home/joytan/paralelo/cortex.mdl --uniform"
+	User time (seconds): 110.85
+	System time (seconds): 0.35
+	Percent of CPU this job got: 1390%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 36892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10044
+	Voluntary context switches: 31
+	Involuntary context switches: 2594
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 380520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+

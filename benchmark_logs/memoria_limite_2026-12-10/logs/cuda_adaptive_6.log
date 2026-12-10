@@ -1,0 +1,318 @@
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/octree 6 /home/joytan/paralelo/cortex.mdl --adaptive
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 6
+Modo de refinamiento   : adaptativo con balance 2:1
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 3 ---
+  Padres refinados: 54 | Hojas: 55 -> 433
+  Clasificación: ejecutada en GPU
+  Poda: 433 -> 252 hojas  (eliminados: 181)
+  VRAM etapa: pico 0.15 MB | tiempo 0.004 s
+
+--- Etapa 4 ---
+  Padres refinados: 203 | Hojas: 252 -> 1673
+  Clasificación: ejecutada en GPU
+  Poda: 1673 -> 1173 hojas  (eliminados: 500)
+  VRAM etapa: pico 0.26 MB | tiempo 0.004 s
+
+--- Etapa 5 ---
+  Padres refinados: 894 | Hojas: 1173 -> 7431
+  Clasificación: ejecutada en GPU
+  Poda: 7431 -> 5501 hojas  (eliminados: 1930)
+  VRAM etapa: pico 0.79 MB | tiempo 0.004 s
+
+--- Etapa 6 ---
+  Padres refinados: 3795 | Hojas: 5501 -> 32066
+  Clasificación: ejecutada en GPU
+  Poda: 32066 -> 24917 hojas  (eliminados: 7149)
+  VRAM etapa: pico 3.04 MB | tiempo 0.010 s
+
+
+=== Resultado final: 24917 cubos sobrevivientes ===
+  Dentro: 10924 | Borde: 13993
+  Refinamiento uniforme produciría: 262144 cubos (reducción: 90.5%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |  111.52 KB |     0.003
+     2 |         55 |          1 |         54 |   2.58 KB |  116.77 KB |     0.003
+     3 |        252 |         50 |        202 |  11.81 KB |  151.36 KB |     0.004
+     4 |       1173 |        325 |        848 |  54.98 KB |  267.61 KB |     0.004
+     5 |       5501 |       2029 |       3472 | 257.86 KB |  807.42 KB |     0.004
+     6 |      24917 |      10924 |      13993 |   1.14 MB |    3.04 MB |     0.010
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 110.77 KB
+  Pico calculado del algoritmo  : 3.04 MB
+  Pico medido por el driver     : 6.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.028 s
+VTK binario exportado: output/octree_pruned_level_6.vtk  (24917 cubos, 199336 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/octree 6 /home/joytan/paralelo/cortex.mdl --adaptive"
+	User time (seconds): 0.06
+	System time (seconds): 0.07
+	Percent of CPU this job got: 45%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 112040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 26341
+	Voluntary context switches: 631
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 16192
+	File system outputs: 7016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/octree 6 /home/joytan/paralelo/cortex.mdl --adaptive
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 6
+Modo de refinamiento   : adaptativo con balance 2:1
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  VRAM etapa: pico 0.11 MB | tiempo 0.005 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 3 ---
+  Padres refinados: 54 | Hojas: 55 -> 433
+  Clasificación: ejecutada en GPU
+  Poda: 433 -> 252 hojas  (eliminados: 181)
+  VRAM etapa: pico 0.15 MB | tiempo 0.003 s
+
+--- Etapa 4 ---
+  Padres refinados: 203 | Hojas: 252 -> 1673
+  Clasificación: ejecutada en GPU
+  Poda: 1673 -> 1173 hojas  (eliminados: 500)
+  VRAM etapa: pico 0.26 MB | tiempo 0.004 s
+
+--- Etapa 5 ---
+  Padres refinados: 894 | Hojas: 1173 -> 7431
+  Clasificación: ejecutada en GPU
+  Poda: 7431 -> 5501 hojas  (eliminados: 1930)
+  VRAM etapa: pico 0.79 MB | tiempo 0.005 s
+
+--- Etapa 6 ---
+  Padres refinados: 3795 | Hojas: 5501 -> 32066
+  Clasificación: ejecutada en GPU
+  Poda: 32066 -> 24917 hojas  (eliminados: 7149)
+  VRAM etapa: pico 3.04 MB | tiempo 0.009 s
+
+
+=== Resultado final: 24917 cubos sobrevivientes ===
+  Dentro: 10924 | Borde: 13993
+  Refinamiento uniforme produciría: 262144 cubos (reducción: 90.5%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |  111.52 KB |     0.005
+     2 |         55 |          1 |         54 |   2.58 KB |  116.77 KB |     0.003
+     3 |        252 |         50 |        202 |  11.81 KB |  151.36 KB |     0.003
+     4 |       1173 |        325 |        848 |  54.98 KB |  267.61 KB |     0.004
+     5 |       5501 |       2029 |       3472 | 257.86 KB |  807.42 KB |     0.005
+     6 |      24917 |      10924 |      13993 |   1.14 MB |    3.04 MB |     0.009
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 110.77 KB
+  Pico calculado del algoritmo  : 3.04 MB
+  Pico medido por el driver     : 6.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.029 s
+VTK binario exportado: output/octree_pruned_level_6.vtk  (24917 cubos, 199336 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/octree 6 /home/joytan/paralelo/cortex.mdl --adaptive"
+	User time (seconds): 0.05
+	System time (seconds): 0.06
+	Percent of CPU this job got: 38%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 112504
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 26340
+	Voluntary context switches: 631
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 16192
+	File system outputs: 7016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+
+### /usr/bin/time -v timeout 3600 /home/joytan/paralelo/octree 6 /home/joytan/paralelo/cortex.mdl --adaptive
+=== Octree CUDA — Refinamiento con Malla ===
+Niveles de refinamiento: 6
+Modo de refinamiento   : adaptativo con balance 2:1
+Modelo: /home/joytan/paralelo/cortex.mdl
+
+[MDL] Cargado '/home/joytan/paralelo/cortex.mdl'
+      Vértices : 3152
+      Triángulos: 6300
+      BBox min  : (50.25, 59.38, 19.86)
+      BBox max  : (219.65, 209.99, 153.19)
+      Centro    : (134.95, 134.69, 86.52)
+      Half-size : 88.94
+
+Cubo raíz:
+  Centro    : (134.95, 134.69, 86.52)
+  Half-size : 88.94
+
+--- Etapa 1 ---
+  Padres refinados: 1 | Hojas: 1 -> 8
+  Clasificación: ejecutada en GPU
+  Poda: 8 -> 8 hojas  (eliminados: 0)
+  VRAM etapa: pico 0.11 MB | tiempo 0.004 s
+
+--- Etapa 2 ---
+  Padres refinados: 8 | Hojas: 8 -> 64
+  Clasificación: ejecutada en GPU
+  Poda: 64 -> 55 hojas  (eliminados: 9)
+  VRAM etapa: pico 0.11 MB | tiempo 0.003 s
+
+--- Etapa 3 ---
+  Padres refinados: 54 | Hojas: 55 -> 433
+  Clasificación: ejecutada en GPU
+  Poda: 433 -> 252 hojas  (eliminados: 181)
+  VRAM etapa: pico 0.15 MB | tiempo 0.003 s
+
+--- Etapa 4 ---
+  Padres refinados: 203 | Hojas: 252 -> 1673
+  Clasificación: ejecutada en GPU
+  Poda: 1673 -> 1173 hojas  (eliminados: 500)
+  VRAM etapa: pico 0.26 MB | tiempo 0.003 s
+
+--- Etapa 5 ---
+  Padres refinados: 894 | Hojas: 1173 -> 7431
+  Clasificación: ejecutada en GPU
+  Poda: 7431 -> 5501 hojas  (eliminados: 1930)
+  VRAM etapa: pico 0.79 MB | tiempo 0.004 s
+
+--- Etapa 6 ---
+  Padres refinados: 3795 | Hojas: 5501 -> 32066
+  Clasificación: ejecutada en GPU
+  Poda: 32066 -> 24917 hojas  (eliminados: 7149)
+  VRAM etapa: pico 3.04 MB | tiempo 0.010 s
+
+
+=== Resultado final: 24917 cubos sobrevivientes ===
+  Dentro: 10924 | Borde: 13993
+  Refinamiento uniforme produciría: 262144 cubos (reducción: 90.5%)
+
+=== Tiempo y VRAM por nivel ===
+ Nivel |      Hojas |     Dentro |      Borde |    Octree | Pico etapa | Tiempo (s)
+-------+------------+------------+------------+-----------+------------+-----------
+     1 |          8 |          0 |          8 |     384 B |  111.52 KB |     0.004
+     2 |         55 |          1 |         54 |   2.58 KB |  116.77 KB |     0.003
+     3 |        252 |         50 |        202 |  11.81 KB |  151.36 KB |     0.003
+     4 |       1173 |        325 |        848 |  54.98 KB |  267.61 KB |     0.003
+     5 |       5501 |       2029 |       3472 | 257.86 KB |  807.42 KB |     0.004
+     6 |      24917 |      10924 |      13993 |   1.14 MB |    3.04 MB |     0.010
+-------+------------+------------+------------+-----------+------------+-----------
+  Tamano de un cubo en VRAM     : 48 B
+  Malla en VRAM (constante)     : 110.77 KB
+  Pico calculado del algoritmo  : 3.04 MB
+  Pico medido por el driver     : 6.00 MB
+  Contexto CUDA (linea base)    : 1.04 GB
+  VRAM total del dispositivo    : 6.00 GB
+  Tiempo total de refinamiento  : 0.028 s
+VTK binario exportado: output/octree_pruned_level_6.vtk  (24917 cubos, 199336 puntos)
+
+¡Refinamiento completado exitosamente!
+
+	Command being timed: "timeout 3600 /home/joytan/paralelo/octree 6 /home/joytan/paralelo/cortex.mdl --adaptive"
+	User time (seconds): 0.06
+	System time (seconds): 0.05
+	Percent of CPU this job got: 40%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 112088
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 26338
+	Voluntary context switches: 631
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 16192
+	File system outputs: 7016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+EXIT=0
+

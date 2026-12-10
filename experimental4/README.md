@@ -27,7 +27,7 @@ make comparar LEVEL=7 MODE=adaptive    # compara 1 a 1 contra MixedOcTree y mide
 make ref                               # solo compila MixedOcTree original en build/ref/
 ./medir.sh 5                           # tiempos: MixedOcTree, experimental4 y base
 python3 memoria.py                     # pico de memoria de los tres
-./figuras/generar.sh                   # regenera las figuras de img/
+./figuras/generar.sh                   # regenera las figuras de img/ (exp4 y base)
 
 ./octree_mixed <nivel> [<modelo.mdl>] [opciones]
 ./comparar.sh [nivel] [adaptive|uniform] [modelo.mdl]
@@ -168,6 +168,33 @@ Contra el modelo original, con acercamiento:
 
 Otras: [`cortex_corte.png`](img/cortex_corte.png),
 [`cortex_3d_nivel7.png`](img/cortex_3d_nivel7.png).
+
+### Comparación visual con la versión base
+
+Las mismas figuras, generadas con la versión base (`../octree`, un solo cubo
+raíz), con la misma paleta y el mismo encuadre. **Ojo:** el mismo color es el
+mismo número de nivel, no el mismo tamaño de celda. La raíz de la base mide 186,8
+y las de experimental4 134,7, así que en el nivel 7 las celdas miden 1,46 y 1,05.
+
+Nivel 7 en 3D (izquierda base, derecha experimental4):
+
+![Comparación 3D](img/comparacion_3d_nivel7.png)
+
+Los siete niveles en un corte (arriba base, abajo experimental4):
+
+![Comparación por niveles](img/comparacion_capas.png)
+
+Adaptativo nivel 7 contra el modelo original:
+
+![Comparación contra el modelo](img/comparacion_vs_modelo.png)
+
+Figuras de la base por separado (prefijo `base_`):
+[`base_cortex_3d.gif`](img/base_cortex_3d.gif),
+[`base_cortex_capas.gif`](img/base_cortex_capas.gif),
+[`base_cortex_capas.png`](img/base_cortex_capas.png),
+[`base_cortex_corte.png`](img/base_cortex_corte.png),
+[`base_cortex_vs_modelo.png`](img/base_cortex_vs_modelo.png),
+[`base_cortex_3d_nivel7.png`](img/base_cortex_3d_nivel7.png).
 
 ---
 

@@ -1,0 +1,63 @@
+cuda      adaptive L 1 ok      hojas=8 t_ref=0.004 t_proc=0.238 pico=0.10890625 vram=4.0 vmhwm=None rss=108.3984375 
+cuda      adaptive L 2 ok      hojas=55 t_ref=0.006 t_proc=0.231 pico=0.114033203125 vram=4.0 vmhwm=None rss=108.51171875 
+cuda      adaptive L 3 ok      hojas=252 t_ref=0.01 t_proc=0.221 pico=0.1478125 vram=4.0 vmhwm=None rss=108.7734375 
+cuda      adaptive L 4 ok      hojas=1173 t_ref=0.014 t_proc=0.248 pico=0.261337890625 vram=4.0 vmhwm=None rss=108.6171875 
+cuda      adaptive L 5 ok      hojas=5501 t_ref=0.017 t_proc=0.282 pico=0.78849609375 vram=4.0 vmhwm=None rss=109.0859375 
+cuda      adaptive L 6 ok      hojas=24917 t_ref=0.027 t_proc=0.282 pico=3.04 vram=6.0 vmhwm=None rss=109.87109375 
+cuda      adaptive L 7 ok      hojas=105634 t_ref=0.058 t_proc=0.376 pico=12.35 vram=20.0 vmhwm=None rss=113.00390625 
+cuda      adaptive L 8 ok      hojas=435534 t_ref=0.134 t_proc=0.618 pico=50.49 vram=56.0 vmhwm=None rss=128.4609375 
+cuda      adaptive L 9 ok      hojas=1774809 t_ref=0.493 t_proc=1.859 pico=204.24 vram=212.0 vmhwm=None rss=189.296875 
+cuda      adaptive L10 ok      hojas=7161958 t_ref=1.99 t_proc=7.708 pico=821.96 vram=828.0 vmhwm=None rss=436.2734375 
+cuda      adaptive L11 ok      hojas=28786873 t_ref=7.445 t_proc=38.051 pico=3297.28 vram=3307.52 vmhwm=None rss=1426.26953125 
+cuda      adaptive L12 falla   hojas=None t_ref=None t_proc=41.341 pico=None vram=None vmhwm=None rss=108.4921875 CUDA error en src/octree.cu:316 — out of memory | 	Signals delivered: 0
+cuda      uniform  L 1 ok      hojas=8 t_ref=0.009 t_proc=0.334 pico=0.10890625 vram=4.0 vmhwm=None rss=107.75 
+cuda      uniform  L 2 ok      hojas=55 t_ref=0.006 t_proc=0.258 pico=0.114033203125 vram=4.0 vmhwm=None rss=108.45703125 
+cuda      uniform  L 3 ok      hojas=259 t_ref=0.009 t_proc=0.295 pico=0.14845703125 vram=4.0 vmhwm=None rss=108.4453125 
+cuda      uniform  L 4 ok      hojas=1572 t_ref=0.013 t_proc=0.298 pico=0.29787109375 vram=4.0 vmhwm=None rss=108.6171875 
+cuda      uniform  L 5 ok      hojas=10646 t_ref=0.018 t_proc=0.328 pico=1.26 vram=4.0 vmhwm=None rss=109.08984375 
+cuda      uniform  L 6 ok      hojas=78019 t_ref=0.037 t_proc=0.372 pico=7.91 vram=12.0 vmhwm=None rss=111.63671875 
+cuda      uniform  L 7 ok      hojas=596068 t_ref=0.125 t_proc=0.929 pico=57.25 vram=64.0 vmhwm=None rss=135.13671875 
+cuda      uniform  L 8 ok      hojas=4653818 t_ref=0.932 t_proc=4.947 pico=436.68 vram=444.0 vmhwm=None rss=321.1171875 
+cuda      uniform  L 9 ok      hojas=36775635 t_ref=6.869 t_proc=52.176 pico=3409.92 vram=3420.16 vmhwm=None rss=1791.6484375 
+cuda      uniform  L10 falla   hojas=None t_ref=None t_proc=11.572 pico=None vram=None vmhwm=None rss=108.6171875 CUDA error en src/octree.cu:293 — out of memory | 	Signals delivered: 0
+cpu_multi uniform  L 1 ok      hojas=8 t_ref=0.061 t_proc=0.123 pico=0.10859375 vram=None vmhwm=4.06 rss=4.375 
+cpu_multi uniform  L 2 ok      hojas=55 t_ref=0.135 t_proc=0.161 pico=0.111376953125 vram=None vmhwm=4.06 rss=4.21875 
+cpu_multi uniform  L 3 ok      hojas=259 t_ref=0.203 t_proc=0.233 pico=0.127529296875 vram=None vmhwm=4.06 rss=4.375 
+cpu_multi uniform  L 4 ok      hojas=1572 t_ref=0.224 t_proc=0.271 pico=0.2073828125 vram=None vmhwm=4.06 rss=4.375 
+cpu_multi uniform  L 5 ok      hojas=10646 t_ref=0.42 t_proc=0.499 pico=0.735625 vram=None vmhwm=3.91 rss=3.90625 
+cpu_multi uniform  L 6 ok      hojas=78019 t_ref=0.896 t_proc=1.313 pico=4.49 vram=None vmhwm=6.89 rss=6.89453125 
+cpu_multi uniform  L 7 ok      hojas=596068 t_ref=5.797 t_proc=8.431 pico=32.8 vram=None vmhwm=36.03 rss=36.02734375 
+cpu_multi uniform  L 8 ok      hojas=4653818 t_ref=42.041 t_proc=62.119 pico=252.15 vram=None vmhwm=254.69 rss=254.6875 
+cpu_multi uniform  L 9 ok      hojas=36775618 t_ref=312.597 t_proc=499.096 pico=1976.32 vram=None vmhwm=1976.32 rss=1980.93359375 
+cpu_multi adaptive L 1 ok      hojas=8 t_ref=0.0 t_proc=0.029 pico=0.10859375 vram=None vmhwm=3.91 rss=4.21875 
+cpu_multi adaptive L 2 ok      hojas=55 t_ref=0.042 t_proc=0.052 pico=0.111376953125 vram=None vmhwm=4.06 rss=4.375 
+cpu_multi adaptive L 3 ok      hojas=252 t_ref=0.077 t_proc=0.098 pico=0.1271484375 vram=None vmhwm=4.06 rss=4.21875 
+cpu_multi adaptive L 4 ok      hojas=1173 t_ref=0.042 t_proc=0.069 pico=0.18607421875 vram=None vmhwm=3.91 rss=4.0625 
+cpu_multi adaptive L 5 ok      hojas=5501 t_ref=0.115 t_proc=0.16 pico=0.460849609375 vram=None vmhwm=4.06 rss=4.0625 
+cpu_multi adaptive L 6 ok      hojas=24917 t_ref=0.388 t_proc=0.52 pico=1.66 vram=None vmhwm=3.91 rss=4.0625 
+cpu_multi adaptive L 7 ok      hojas=105634 t_ref=4.488 t_proc=4.95 pico=6.61 vram=None vmhwm=9.4 rss=9.3984375 
+cpu_multi adaptive L 8 ok      hojas=435534 t_ref=87.711 t_proc=89.538 pico=26.87 vram=None vmhwm=29.32 rss=29.32421875 
+cpu_multi adaptive L 9 ok      hojas=1774792 t_ref=1783.946 t_proc=1791.649 pico=108.78 vram=None vmhwm=111.29 rss=111.2890625 
+### CUDA repetido con --fmad=false
+cuda      adaptive L 1 ok      hojas=8 t_ref=0.005 t_proc=0.284 pico=0.10890625 vram=4.0 vmhwm=None rss=108.234375 
+cuda      adaptive L 2 ok      hojas=55 t_ref=0.008 t_proc=0.271 pico=0.114033203125 vram=4.0 vmhwm=None rss=108.6171875 
+cuda      adaptive L 3 ok      hojas=252 t_ref=0.011 t_proc=0.271 pico=0.1478125 vram=4.0 vmhwm=None rss=108.76953125 
+cuda      adaptive L 4 ok      hojas=1173 t_ref=0.013 t_proc=0.261 pico=0.261337890625 vram=4.0 vmhwm=None rss=108.51171875 
+cuda      adaptive L 5 ok      hojas=5501 t_ref=0.018 t_proc=0.291 pico=0.78849609375 vram=4.0 vmhwm=None rss=108.6875 
+cuda      adaptive L 6 ok      hojas=24917 t_ref=0.028 t_proc=0.305 pico=3.04 vram=6.0 vmhwm=None rss=109.4140625 
+cuda      adaptive L 7 ok      hojas=105634 t_ref=0.06 t_proc=0.389 pico=12.35 vram=20.0 vmhwm=None rss=112.75390625 
+cuda      adaptive L 8 ok      hojas=435534 t_ref=0.142 t_proc=0.736 pico=50.49 vram=56.0 vmhwm=None rss=128.30859375 
+cuda      adaptive L 9 ok      hojas=1774792 t_ref=0.549 t_proc=2.089 pico=204.24 vram=212.0 vmhwm=None rss=189.5546875 
+cuda      adaptive L10 ok      hojas=7161941 t_ref=2.028 t_proc=7.62 pico=821.96 vram=828.0 vmhwm=None rss=436.12890625 
+cuda      adaptive L11 ok      hojas=28786868 t_ref=7.76 t_proc=34.001 pico=3297.28 vram=3307.52 vmhwm=None rss=1426.10546875 
+cuda      adaptive L12 falla   hojas=None t_ref=None t_proc=40.827 pico=None vram=None vmhwm=None rss=108.0078125 CUDA error en src/octree.cu:316 — out of memory | 	Signals delivered: 0
+cuda      uniform  L 1 ok      hojas=8 t_ref=0.009 t_proc=0.298 pico=0.10890625 vram=4.0 vmhwm=None rss=108.45703125 
+cuda      uniform  L 2 ok      hojas=55 t_ref=0.006 t_proc=0.254 pico=0.114033203125 vram=4.0 vmhwm=None rss=108.41796875 
+cuda      uniform  L 3 ok      hojas=259 t_ref=0.009 t_proc=0.257 pico=0.14845703125 vram=4.0 vmhwm=None rss=108.32421875 
+cuda      uniform  L 4 ok      hojas=1572 t_ref=0.014 t_proc=0.304 pico=0.29787109375 vram=4.0 vmhwm=None rss=108.43359375 
+cuda      uniform  L 5 ok      hojas=10646 t_ref=0.017 t_proc=0.292 pico=1.26 vram=4.0 vmhwm=None rss=108.76171875 
+cuda      uniform  L 6 ok      hojas=78019 t_ref=0.035 t_proc=0.352 pico=7.91 vram=12.0 vmhwm=None rss=111.58203125 
+cuda      uniform  L 7 ok      hojas=596068 t_ref=0.129 t_proc=0.865 pico=57.25 vram=64.0 vmhwm=None rss=135.4453125 
+cuda      uniform  L 8 ok      hojas=4653818 t_ref=0.878 t_proc=4.358 pico=436.68 vram=444.0 vmhwm=None rss=321.2265625 
+cuda      uniform  L 9 ok      hojas=36775618 t_ref=6.401 t_proc=49.165 pico=3409.92 vram=3420.16 vmhwm=None rss=1791.73828125 
+cuda      uniform  L10 falla   hojas=None t_ref=None t_proc=9.615 pico=None vram=None vmhwm=None rss=108.5234375 CUDA error en src/octree.cu:293 — out of memory | 	Signals delivered: 0
