@@ -24,3 +24,4 @@ comparacion_gpu_cpu,cortex,adaptive,8,gpu/cpu,435534,435534,0,0,0,,
 balance_2a1,cortex,adaptive,9,gpu,1774792,,,,,0,0
 balance_2a1,cortex,adaptive,10,gpu,7161941,,,,,0,0
 balance_2a1,cortex,adaptive,11,gpu,28786868,,,,,0,0
+comparacion_gpu_cpu,sein,uniform,9,gpu/cpu,13193393,13193393,0,0,0,,

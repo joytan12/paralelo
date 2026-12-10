@@ -50,7 +50,8 @@ Las mallas VTK no se guardan; los scripts las regeneran.
 - Memoria: `cortex_cpu_uniform` en nivel 10 termina con error informado.
 - `cortex_gpu_*` provienen del intento inicial; el resto, de la campaña final.
 - El control de memoria de `cpu_single` está compilado pero no se probó.
-- **Pendiente:** `sein` uniforme en CPU y su comparación. La campaña se detuvo
-  por falta de memoria en el equipo mientras la corrida de GPU escribía su
-  salida: `sein_gpu_uniform.log` tiene los tiempos de las etapas, pero no hay
-  `.time` ni `.exit`, por lo que `resumen.csv` la marca como error.
+- `sein` uniforme se comparó en el nivel 9 (`run_sein_uniforme9.sh`; GPU en
+  `sein_gpu_uniform_r2`, CPU en `sein_cpu_uniform`): mallas idénticas. La
+  corrida de nivel 10 en GPU (`sein_gpu_uniform`) quedó sin `.time` ni `.exit`
+  porque la campaña se detuvo por falta de memoria mientras escribía su salida;
+  por eso `resumen.csv` la marca como error. En CPU no se intentó el nivel 10.

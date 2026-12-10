@@ -46,3 +46,8 @@
 [18:28:29] EXTRA cortex uniform 9
 [18:39:51] COMPARAR cortex uniform 9: hojas_a=36775618 hojas_b=36775618 solo_a=0 solo_b=0 estado_distinto=0
 [18:39:51] INICIO sein_gpu_uniform (timeout 3600 s)
+[19:01:44] INICIO sein_gpu_uniform_r2 (nivel 9)
+[19:01:56] FIN sein_gpu_uniform_r2 exit=0
+[19:01:56] INICIO sein_cpu_uniform (nivel 9)
+[19:03:26] FIN sein_cpu_uniform exit=0
+[19:04:16] COMPARAR sein uniform 9: hojas_a=13193393 hojas_b=13193393 solo_a=0 solo_b=0 estado_distinto=0
