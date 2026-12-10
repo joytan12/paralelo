@@ -1,0 +1,24 @@
+Command exited with non-zero status 1
+	Command being timed: "timeout 3600 stdbuf -oL -eL /home/joytan/verif_20261210/cpu_multi/octree_cpu_mt 10 /home/joytan/paralelo/external/MixedOcTree/data/cortex.mdl --uniform"
+	User time (seconds): 6412.89
+	System time (seconds): 14.25
+	Percent of CPU this job got: 1989%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:22.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2027812
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 580994
+	Voluntary context switches: 192
+	Involuntary context switches: 169146
+	Swaps: 0
+	File system inputs: 296
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

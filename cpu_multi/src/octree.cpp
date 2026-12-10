@@ -1,9 +1,41 @@
 #include "octree.h"
+#include <cstdint>
+#include <cstdio>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <omp.h>
 #include <vector>
+
+// --------------------------------------------------------------------------
+// Reserva con error informado. Linux sobrecompromete memoria: malloc puede
+// devolver un puntero válido y el proceso morir al escribirlo, así que además
+// se compara lo pedido con la RAM disponible (sin contar el intercambio).
+// --------------------------------------------------------------------------
+static size_t availableBytes() {
+    FILE* fp = fopen("/proc/meminfo", "r");
+    if (!fp) return SIZE_MAX;
+    char line[256];
+    unsigned long long kb = 0, mem = 0;
+    while (fgets(line, sizeof(line), fp)) {
+        if (sscanf(line, "MemAvailable: %llu", &kb) == 1) mem = kb;
+    }
+    fclose(fp);
+    return mem ? (size_t)mem * 1024 : SIZE_MAX;
+}
+
+static void* checkedMalloc(size_t bytes, const char* what) {
+    const size_t available = availableBytes();
+    void* ptr = bytes <= available ? malloc(bytes) : nullptr;
+    if (!ptr && bytes > 0) {
+        fprintf(stderr,
+                "Error: memoria insuficiente al reservar %s "
+                "(%.2f GiB pedidos, %.2f GiB disponibles).\n",
+                what, bytes / 1073741824.0, available / 1073741824.0);
+        exit(EXIT_FAILURE);
+    }
+    return ptr;
+}
 
 // --------------------------------------------------------------------------
 // Vecindad topológica: cara, arista o vértice.
@@ -95,9 +127,9 @@ void refineAdaptive(const Cube* input, int n_input, int max_level,
     *n_refined_parents = n_split;
 
     const int capacity = n_input + n_split * 7;
-    *output = (Cube*)malloc(std::max(1, capacity) * sizeof(Cube));
+    *output = (Cube*)checkedMalloc(std::max(1, capacity) * sizeof(Cube), "el arreglo de hojas");
 
-    int* offsets = (int*)malloc((n_input + 1) * sizeof(int));
+    int* offsets = (int*)checkedMalloc((n_input + 1) * sizeof(int), "las posiciones de salida");
     offsets[0] = 0;
     for (int i = 0; i < n_input; i++) {
         offsets[i + 1] = offsets[i] + (split[i] ? 8 : 1);
@@ -128,7 +160,7 @@ void refineAdaptive(const Cube* input, int n_input, int max_level,
 // --------------------------------------------------------------------------
 void refine(const Cube* input, int n_input, Cube** output, int* n_output) {
     *n_output = n_input * 8;
-    *output   = (Cube*)malloc((*n_output) * sizeof(Cube));
+    *output   = (Cube*)checkedMalloc((*n_output) * sizeof(Cube), "el arreglo de hojas");
 
     #pragma omp parallel for schedule(static)
     for (int tid = 0; tid < n_input; tid++) {
@@ -163,7 +195,7 @@ void refine(const Cube* input, int n_input, Cube** output, int* n_output) {
 // --------------------------------------------------------------------------
 void prune(const Cube* input, int n_input, Cube** output, int* n_output) {
     // Fase 1: marcar supervivientes
-    int* keep = (int*)malloc(n_input * sizeof(int));
+    int* keep = (int*)checkedMalloc(n_input * sizeof(int), "las marcas de la poda");
 
     #pragma omp parallel for schedule(static)
     for (int i = 0; i < n_input; i++) {
@@ -171,7 +203,7 @@ void prune(const Cube* input, int n_input, Cube** output, int* n_output) {
     }
 
     // Fase 2: prefix sum exclusivo (secuencial, es O(n) rápido)
-    int* prefix = (int*)malloc((n_input + 1) * sizeof(int));
+    int* prefix = (int*)checkedMalloc((n_input + 1) * sizeof(int), "la suma prefija de la poda");
     prefix[0] = 0;
     for (int i = 0; i < n_input; i++) {
         prefix[i + 1] = prefix[i] + keep[i];
@@ -179,7 +211,7 @@ void prune(const Cube* input, int n_input, Cube** output, int* n_output) {
     int count = prefix[n_input];
 
     // Fase 3: copiar supervivientes en paralelo
-    *output   = (Cube*)malloc(count * sizeof(Cube));
+    *output   = (Cube*)checkedMalloc(count * sizeof(Cube), "el arreglo de hojas");
     *n_output = count;
 
     #pragma omp parallel for schedule(static)

@@ -1,9 +1,41 @@
 #include "octree.h"
+#include <cstdint>
+#include <cstdio>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+
+// --------------------------------------------------------------------------
+// Reserva con error informado. Linux sobrecompromete memoria: malloc puede
+// devolver un puntero válido y el proceso morir al escribirlo, así que además
+// se compara lo pedido con la RAM disponible (sin contar el intercambio).
+// --------------------------------------------------------------------------
+static size_t availableBytes() {
+    FILE* fp = fopen("/proc/meminfo", "r");
+    if (!fp) return SIZE_MAX;
+    char line[256];
+    unsigned long long kb = 0, mem = 0;
+    while (fgets(line, sizeof(line), fp)) {
+        if (sscanf(line, "MemAvailable: %llu", &kb) == 1) mem = kb;
+    }
+    fclose(fp);
+    return mem ? (size_t)mem * 1024 : SIZE_MAX;
+}
+
+static void* checkedMalloc(size_t bytes, const char* what) {
+    const size_t available = availableBytes();
+    void* ptr = bytes <= available ? malloc(bytes) : nullptr;
+    if (!ptr && bytes > 0) {
+        fprintf(stderr,
+                "Error: memoria insuficiente al reservar %s "
+                "(%.2f GiB pedidos, %.2f GiB disponibles).\n",
+                what, bytes / 1073741824.0, available / 1073741824.0);
+        exit(EXIT_FAILURE);
+    }
+    return ptr;
+}
 
 // --------------------------------------------------------------------------
 // Vecinos topológicos.
@@ -105,7 +137,7 @@ void refineAdaptive(const Cube* input, int n_input, int max_level,
     *n_refined_parents = n_split;
 
     const int capacity = n_input + n_split * 7;
-    *output = (Cube*)malloc(std::max(1, capacity) * sizeof(Cube));
+    *output = (Cube*)checkedMalloc(std::max(1, capacity) * sizeof(Cube), "el arreglo de hojas");
 
     int out = 0;
     for (int i = 0; i < n_input; i++) {
@@ -130,7 +162,7 @@ void refineAdaptive(const Cube* input, int n_input, int max_level,
 // --------------------------------------------------------------------------
 void refine(const Cube* input, int n_input, Cube** output, int* n_output) {
     *n_output = n_input * 8;
-    *output   = (Cube*)malloc((*n_output) * sizeof(Cube));
+    *output   = (Cube*)checkedMalloc((*n_output) * sizeof(Cube), "el arreglo de hojas");
 
     for (int tid = 0; tid < n_input; tid++) {
         const Cube& parent   = input[tid];
@@ -162,7 +194,7 @@ void refine(const Cube* input, int n_input, Cube** output, int* n_output) {
 // --------------------------------------------------------------------------
 void prune(const Cube* input, int n_input, Cube** output, int* n_output) {
     // Peor caso: todos sobreviven
-    *output = (Cube*)malloc(n_input * sizeof(Cube));
+    *output = (Cube*)checkedMalloc(n_input * sizeof(Cube), "el arreglo de hojas");
 
     int count = 0;
     for (int i = 0; i < n_input; i++) {

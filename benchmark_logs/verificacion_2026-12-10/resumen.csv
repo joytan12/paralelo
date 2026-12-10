@@ -1,0 +1,16 @@
+modelo,implementacion,modo,repeticion,vertices,triangulos,nivel_max_completado,hojas_nivel_max,tiempo_etapas_s,pico_max_etapa_MB,tiempo_pared_s,rss_max_MB,codigo_salida,estado,nivel_fallido,primer_error
+cortex,CPU multihilo (OpenMP),adaptive,1,3152,6300,8,435534,97.665,26.87,1800.0,29.6,124,límite de tiempo (timeout),9,
+cortex,CPU multihilo (OpenMP),uniform,1,3152,6300,9,36775618,322.883,1978.02,322.97,1980.3,1,error (código 1),10,"Error: memoria insuficiente al reservar el arreglo de hojas (6.58 GiB pedidos, 5.21 GiB disponibles)."
+cortex,GPU (CUDA base),adaptive,1,3152,6300,10,7161941,3.483,821.96,10.61,436.3,0,completado,,
+cortex,GPU (CUDA base),uniform,1,3152,6300,9,36775618,12.221,3408.67,13.89,108.6,1,sin VRAM (CUDA out of memory),10,CUDA error en src/octree.cu:293 — out of memory
+femur,CPU multihilo (OpenMP),adaptive,1,1847,3690,10,1425160,1109.439,86.96,1115.1,89.3,0,completado,,
+femur,CPU multihilo (OpenMP),uniform,1,1847,3690,10,19076458,74.418,1029.64,177.56,1032.3,0,completado,,
+femur,GPU (CUDA base),adaptive,1,1847,3690,10,1425160,0.328,162.88,3.18,173.5,0,completado,,
+femur,GPU (CUDA base),uniform,1,1847,3690,10,19076458,2.365,1778.91,24.72,981.5,0,completado,,
+sein,CPU multihilo (OpenMP),adaptive,1,1248,2492,9,1105016,554.307,67.81,1800.02,70.7,124,límite de tiempo (timeout),10,
+sein,GPU (CUDA base),adaptive,1,1248,2492,10,4480552,0.698,514.62,6.1,313.6,0,completado,,
+sein,GPU (CUDA base),uniform,1,1248,2492,10,104407190,15.743,9663.17,,,,error (código None),,
+sutureHC,CPU multihilo (OpenMP),adaptive,1,2446,4888,10,569269,70.779,34.78,72.39,37.0,0,completado,,
+sutureHC,CPU multihilo (OpenMP),uniform,1,2446,4888,10,1964894,20.484,109.31,26.38,112.0,0,completado,,
+sutureHC,GPU (CUDA base),adaptive,1,2446,4888,10,569269,0.186,65.07,0.93,134.1,0,completado,,
+sutureHC,GPU (CUDA base),uniform,1,2446,4888,10,1964894,0.383,192.84,2.84,198.3,0,completado,,

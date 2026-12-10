@@ -1,0 +1,38 @@
+== CONTROL: cpu_multi a38c1f3 (tolerancia 1e-5), adaptativo 7
+hojas=105620 solapes=0 violaciones_2a1=7
+exit=2
+== cortex adaptativo 5
+hojas=5501 solapes=0 violaciones_2a1=0
+gpu exit=0
+hojas=5501 solapes=0 violaciones_2a1=0
+cpu exit=0
+hojas_a=5501 hojas_b=5501 solo_a=0 solo_b=0 estado_distinto=0
+cmp exit=0
+Refinamiento: por niveles/adaptativo (hay mas de un nivel).
+Regla 2:1: CUMPLE (sin vecinos con diferencia mayor que 1).
+== cortex adaptativo 7
+hojas=105634 solapes=0 violaciones_2a1=0
+gpu exit=0
+hojas=105634 solapes=0 violaciones_2a1=0
+cpu exit=0
+hojas_a=105634 hojas_b=105634 solo_a=0 solo_b=0 estado_distinto=0
+cmp exit=0
+Refinamiento: por niveles/adaptativo (hay mas de un nivel).
+Regla 2:1: CUMPLE (sin vecinos con diferencia mayor que 1).
+== cortex adaptativo 8
+hojas=435534 solapes=0 violaciones_2a1=0
+gpu exit=0
+hojas=435534 solapes=0 violaciones_2a1=0
+cpu exit=0
+hojas_a=435534 hojas_b=435534 solo_a=0 solo_b=0 estado_distinto=0
+cmp exit=0
+== cortex adaptativo 9 (CUDA)
+hojas=1774792 solapes=0 violaciones_2a1=0
+gpu exit=0
+== cortex adaptativo 10 (CUDA)
+hojas=7161941 solapes=0 violaciones_2a1=0
+gpu exit=0
+== cortex adaptativo 11 (CUDA)
+hojas=28786868 solapes=0 violaciones_2a1=0
+gpu exit=0
+FIN

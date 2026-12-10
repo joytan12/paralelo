@@ -1,0 +1,48 @@
+[15:48:28] CAMPANA INICIO
+[15:48:28] INICIO cortex_gpu_adaptive (timeout 3600 s)
+[15:48:39] FIN cortex_gpu_adaptive exit=0
+[15:48:39] INICIO cortex_gpu_uniform (timeout 3600 s)
+[15:48:53] FIN cortex_gpu_uniform exit=1
+[15:48:53] INICIO cortex_cpu_uniform (timeout 3600 s)
+[16:15:42] CAMPANA 2 INICIO
+[16:15:42] INICIO sutureHC_gpu_adaptive (timeout 3600 s)
+[16:15:43] FIN sutureHC_gpu_adaptive exit=0
+[16:15:43] INICIO sutureHC_cpu_adaptive (timeout 1800 s)
+[16:16:56] FIN sutureHC_cpu_adaptive exit=0
+[16:16:57] COMPARAR sutureHC adaptive 10: hojas_a=569269 hojas_b=569269 solo_a=0 solo_b=0 estado_distinto=0
+[16:16:57] BALANCE gpu sutureHC 10: hojas=569269 solapes=0 violaciones_2a1=0
+[16:16:57] INICIO femur_gpu_adaptive (timeout 3600 s)
+[16:17:01] FIN femur_gpu_adaptive exit=0
+[16:17:01] INICIO femur_cpu_adaptive (timeout 1800 s)
+[16:35:36] FIN femur_cpu_adaptive exit=0
+[16:35:39] COMPARAR femur adaptive 10: hojas_a=1425160 hojas_b=1425160 solo_a=0 solo_b=0 estado_distinto=0
+[16:35:40] BALANCE gpu femur 10: hojas=1425160 solapes=0 violaciones_2a1=0
+[16:35:40] INICIO sein_gpu_adaptive (timeout 3600 s)
+[16:35:46] FIN sein_gpu_adaptive exit=0
+[16:35:46] INICIO sein_cpu_adaptive (timeout 1800 s)
+[17:05:46] FIN sein_cpu_adaptive exit=124
+[17:05:52] BALANCE gpu sein 10: hojas=4480552 solapes=0 violaciones_2a1=0
+[17:05:52] EXTRA sein adaptive 9
+[17:15:17] COMPARAR sein adaptive 9: hojas_a=1105016 hojas_b=1105016 solo_a=0 solo_b=0 estado_distinto=0
+[17:15:17] BALANCE gpu sein 9: hojas=1105016 solapes=0 violaciones_2a1=0
+[17:15:18] INICIO cortex_cpu_adaptive (timeout 1800 s)
+[17:45:18] FIN cortex_cpu_adaptive exit=124
+[17:45:18] EXTRA cortex adaptive 9
+[18:17:39] COMPARAR cortex adaptive 9: hojas_a=1774792 hojas_b=1774792 solo_a=0 solo_b=0 estado_distinto=0
+[18:17:41] BALANCE gpu cortex 9: hojas=1774792 solapes=0 violaciones_2a1=0
+[18:17:41] ADAPTATIVO COMPLETO
+[18:17:41] INICIO sutureHC_gpu_uniform (timeout 3600 s)
+[18:17:44] FIN sutureHC_gpu_uniform exit=0
+[18:17:44] INICIO sutureHC_cpu_uniform (timeout 3600 s)
+[18:18:10] FIN sutureHC_cpu_uniform exit=0
+[18:18:15] COMPARAR sutureHC uniform 10: hojas_a=1964894 hojas_b=1964894 solo_a=0 solo_b=0 estado_distinto=0
+[18:18:15] INICIO femur_gpu_uniform (timeout 3600 s)
+[18:18:40] FIN femur_gpu_uniform exit=0
+[18:18:40] INICIO femur_cpu_uniform (timeout 3600 s)
+[18:21:38] FIN femur_cpu_uniform exit=0
+[18:23:06] COMPARAR femur uniform 10: hojas_a=19076458 hojas_b=19076458 solo_a=0 solo_b=0 estado_distinto=0
+[18:23:06] INICIO cortex_cpu_uniform (timeout 3600 s)
+[18:28:29] FIN cortex_cpu_uniform exit=1
+[18:28:29] EXTRA cortex uniform 9
+[18:39:51] COMPARAR cortex uniform 9: hojas_a=36775618 hojas_b=36775618 solo_a=0 solo_b=0 estado_distinto=0
+[18:39:51] INICIO sein_gpu_uniform (timeout 3600 s)
